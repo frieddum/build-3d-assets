@@ -1,8 +1,10 @@
 # Materials, UVs, and lighting
 
-## Isolate the cause
+## Read the reference
 
-Prepare three matching views. Use matte gray to inspect shape alone, unlit base color to judge pigment, and the final material under a large white light moving across an edge. Keep the camera fixed. If a line already looks too uniform in gray, adjust geometry. If the color is convincing but the highlight looks plastic, inspect roughness, normal orientation, and the environment.
+Compare a broad face, an edge, and a recess on the same part. Trace the grain and look at the width and continuity of reflections. Use a second angle if available to distinguish a stain from a shadow. For realism, match the variation between these areas. For stylization, decide which cues to exaggerate or simplify and keep those choices consistent. Values inferred from a single photo are estimates.
+
+**Dry pine cone.** Look at a scale's exposed tip, fibrous face, and overlap. Build the lifted edge in geometry. Follow the fibers with shallow relief and vary roughness in small patches where the surface changes. Keep the dry areas broadly matte. Give a narrower highlight to a spot of resin only if the reference shows one. Let the overlapping scales cast their own shadows.
 
 ## Physical layers
 
@@ -30,8 +32,18 @@ Separate irregularities by scale. Use geometry for silhouette breaks and deep re
 5. For ordinary PNG/JPEG textures, use sRGB for base color and emissive maps. Read data maps as linear, non-color data. Conventional ORM packs occlusion in red, roughness in green, and metallic in blue. In glTF, bind occlusion separately even if it shares the image. glTF uses +Y tangent-space normal maps. Convert the green channel once if the source uses the opposite convention.
 6. Check the target format before transferring a procedural material. Bake unsupported nodes into their corresponding channels. Keep cast shadows and specular highlights out of base color when the asset will be relit.
 
+If a photograph supplies the color, mask obvious highlights and cast shadows first. Estimate the lighting gradient on a patch of similar pigment and correct it gently in linear color. Preserve grain, stains, and real changes of hue. Reconstruct clipped spots from nearby matching material and mark them as inferred. A dark patch alone is weak evidence of a depression.
+
 ## Light the form
 
 Begin with a legible silhouette and one large source above and to the side. Move it until a bright band reveals how the main surface turns. Vary the source's apparent angular size to control softness. Use fill to hold shadow detail while retaining contrast. Add a rim where a specific edge gets lost. A dark reflection card next to a bright one can define metal more clearly than another lamp.
 
-Check grayscale, thumbnail, and close-up views. The strongest contrast should support the subject. Look for a gap between the base and its contact shadow. Fix any floating geometry before tuning the shadow. Hold exposure, tone mapping, and framing constant across versions. Run a separate material test with a different light angle and source size.
+Check grayscale, thumbnail, and close-up views. The strongest contrast should support the subject. Look for a gap between the base and its contact shadow. Fix any floating geometry before tuning the shadow.
+
+## Check the exported asset
+
+Reimport the final file in the target viewer or editor. Keep camera, exposure, and tone mapping fixed for each comparison. The bundled Blender review script offers clay and material renders. Set up the other passes in the editor.
+
+1. **Clay and unlit.** Matte gray isolates shape and edge rounding. View base color alone without lighting or ambient occlusion. A fixed glare spot or a directional shadow here points to lighting baked into the texture.
+2. **Turn under three lights.** Rotate the asset under diffuse daylight to check color, a large studio light to judge highlight width, and a grazing light to reveal seams and relief. Stop the turn and move the light across the same patch. Pigment stays put while the reflection travels.
+3. **Trace plastic shine.** If the same glossy strip runs across every surface, first check the light's apparent size. Toggle the clearcoat and normal map separately. Verify roughness channel, color space, and strength after import. Compare a small corrected area with the original at the intended zoom before changing the whole asset.

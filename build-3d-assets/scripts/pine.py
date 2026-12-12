@@ -1,12 +1,13 @@
 """One photographed specimen. Hand contours + polar shell + individual woody scales.
 Usage: python -B pine.py Pine_cone2.jpg pine.glb
-The input is the original 3457 x 2513 CC0 photograph, embedded unchanged as a UV source.
+The original 3457 x 2513 CC0 photograph anchors the UVs and material estimates.
 """
 import argparse
 from pathlib import Path
 import numpy as np
 from forms import Model, skin, sweep
 from pine_marks import outline, profile, plates
+from pine_surface import dry_scales, shelter
 
 PX = 1/20000  # assumed scale only
 PI = np.pi
@@ -225,17 +226,21 @@ def build(photo):
     core = sweep(np.stack((xx-1520,1180-yy,np.zeros_like(xx)),1), rr*.716, sides=32,guide=[0,0,1])
     tex = np.stack([np.broadcast_to(1500+np.linspace(0,130,len(xx))[:,None], core.shape[:2]),
                     np.broadcast_to(1130+60*np.sin(A),core.shape[:2])],-1)
-    append(core,tex,np.ones_like(core)*[.105,.068,.04])
+    append(core,tex,np.ones_like(core)*[.042,.029,.019])
     # Short broken stalk at the base, partly hidden behind the last scales.
     s = np.linspace(0,1,20)
     stalk = sweep(np.column_stack((852+177*s+32*np.sin(2*s), -158-278*s-39*s*s,55-70*s)),
                   95-18*s+18*np.sin(s*8)+9*np.sin(s*28), sides=32, guide=[0,0,1])
     stalk += np.random.default_rng(213).normal(0,3.8,stalk.shape)
     tex = np.stack((1476+133*s[:,None]+67*np.sin(A),1061+105*s[:,None]+55*np.cos(A)),axis=-1)
-    append(stalk,tex,np.ones_like(stalk)*[.54,.32,.20])
+    append(stalk,tex,np.ones_like(stalk)*[.44,.34,.25])
     model = Model()
-    model.add("Pine", (np.vstack(points)*PX, np.vstack(faces)), rough=.64, tint=np.vstack(colours),
-              uv=np.vstack(uv), albedo=photo, split_folds=True)
+    atlas, color, mr, relief = dry_scales(photo, np.vstack(uv))
+    vertices, triangles = np.vstack(points)*PX, np.vstack(faces)
+    tint = np.vstack(colours)*shelter(vertices, triangles)[:, None]
+    model.add("Pine", (vertices, triangles), rough=1., tint=tint,
+              uv=atlas, albedo=color, metallic_roughness=mr, normal=relief, normal_scale=.75,
+              split_folds=True)
     return model
 
 

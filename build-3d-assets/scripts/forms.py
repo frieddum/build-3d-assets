@@ -96,7 +96,7 @@ def srgb(code):
 
 
 class Model:
-    """Static components with independent PBR factors and optional vertex tint, UV or albedo."""
+    """Static components with independent PBR factors, vertex tint and UV maps."""
     def __init__(self):
         self.binary = bytearray()
         self.doc = {"asset": {"version": "2.0", "generator": "build-3d-assets / forms"},
@@ -120,8 +120,25 @@ class Model:
         self.doc["accessors"].append(entry)
         return len(self.doc["accessors"])-1
 
+    def _texture(self, source):
+        data = source if isinstance(source, bytes) else Path(source).read_bytes()
+        mime = ("image/jpeg" if data.startswith(b"\xff\xd8\xff") else
+                "image/png" if data.startswith(b"\x89PNG\r\n\x1a\n") else None)
+        if not mime:
+            raise ValueError("Textures must be JPEG or PNG")
+        images = self.doc.setdefault("images", [])
+        textures = self.doc.setdefault("textures", [])
+        images.append({"bufferView": self._view(data), "mimeType": mime})
+        textures.append({"source": len(images)-1})
+        return {"index": len(textures)-1}
+
     def add(self, name, geometry, color="#ffffff", rough=.48, metal=0., *,
-            tint=None, uv=None, albedo=None, two_sided=False, split_folds=False):
+            tint=None, uv=None, albedo=None, metallic_roughness=None, normal=None,
+            normal_scale=1., two_sided=False, split_folds=False):
+        if uv is None and any(x is not None for x in (albedo, metallic_roughness, normal)):
+            raise ValueError("Texture needs UVs")
+        if not np.isfinite(normal_scale) or normal_scale < 0:
+            raise ValueError("Use a nonnegative finite normal scale")
         p, f = map(np.asarray, geometry)
         if p.ndim != 2 or p.shape[1] != 3 or not np.isfinite(p).all():
             raise ValueError("Invalid positions")
@@ -169,20 +186,15 @@ class Model:
         doc = self.doc
         pbr = {"baseColorFactor": [*srgb(color).tolist(), 1.0], "metallicFactor": metal,
                "roughnessFactor": rough}
+        material = {"name": name, "pbrMetallicRoughness": pbr, "doubleSided": two_sided}
         if albedo is not None:
-            if uv is None:
-                raise ValueError("Texture needs UVs")
-            data = Path(albedo).read_bytes()
-            mime = ("image/jpeg" if data.startswith(b"\xff\xd8\xff") else
-                    "image/png" if data.startswith(b"\x89PNG\r\n\x1a\n") else None)
-            if not mime:
-                raise ValueError("Only JPEG or PNG base colour maps")
-            i = len(doc.setdefault("images", []))
-            doc["images"].append({"bufferView": self._view(data), "mimeType": mime})
-            doc.setdefault("textures", []).append({"source": i})
-            pbr["baseColorTexture"] = {"index": i}
+            pbr["baseColorTexture"] = self._texture(albedo)
+        if metallic_roughness is not None:
+            pbr["metallicRoughnessTexture"] = self._texture(metallic_roughness)
+        if normal is not None:
+            material["normalTexture"] = dict(self._texture(normal), scale=float(normal_scale))
         index = len(doc["meshes"])
-        doc["materials"].append({"name": name, "pbrMetallicRoughness": pbr, "doubleSided": two_sided})
+        doc["materials"].append(material)
         primitive = {"attributes": attrs, "indices": self._attr(f.ravel(), "SCALAR"), "material": index}
         doc["meshes"].append({"name": name, "primitives": [primitive]})
         doc["nodes"].append({"mesh": index, "name": name})

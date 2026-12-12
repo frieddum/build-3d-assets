@@ -5,7 +5,7 @@ Run these examples from the unpacked skill folder. Substitute an absolute output
 ## Requirements
 
 - Python 3.10+ and NumPy cover the basic modeling examples and GLB audit. Use `python -m pip install numpy` in a dedicated virtual environment if needed.
-- The pine cone reconstruction and silhouette comparison also use OpenCV. In a clean environment, run `python -m pip install opencv-python-headless`. If `cv2` is already available, keep the installed distribution.
+- The pine cone reconstruction, material audit and silhouette comparison also use OpenCV. In a clean environment, run `python -m pip install opencv-python-headless`. If `cv2` is already available, keep the installed distribution.
 - Studio renders use Blender with Cycles and the glTF importer. The examples were tested on Blender 5.3. The background process uses Blender's bundled Python and CPU rendering. You can run it without an open project, server, or GPU setup.
 
 ## Quick test
@@ -60,9 +60,12 @@ model.save(sys.argv[2])
 - `sweep(path, r, depth, sides=48, power=2, twist=0, guide=None)` transports a cross section along a polyline with minimal rotation. Choose a transverse guide at the start. Radii, twist in radians, and superellipse exponent may vary per station. An exponent of 2 gives an ellipse. Larger values flatten the walls. Define the curve first since the script connects your points directly. Inspect tight bends for inner self-intersections. Match the first and last frame orientations on a closed curve.
 - Rings are arrays shaped `[section, point, xyz]`. Modify them before joining, for instance by deforming both spout walls with the same function. `skin(rings, caps=True)` builds triangles and caps ends with fans suited to flat, convex sections. Triangulate concave ends separately. With `loop=True`, there are no end caps.
 - `Model.add(name, (vertices, faces), color, rough, metal)` also accepts arbitrary indexed triangle meshes. Remove unreferenced vertices first. Provide color as hexadecimal sRGB. Both `rough` and `metal` range from 0 to 1. Optional inputs are `tint` for linear per-vertex RGB, `uv` for glTF coordinate pairs, and `albedo` for an opaque PNG/JPEG base-color map. Texture, color, and tint multiply together. Normals use angle-weighted smoothing on shared indices. Split vertices at sharp joins. Match normals across smooth UV seams in the editor.
-- `Model.save(path)` creates a new static GLB. Use an editor for scene hierarchies, complex UVs, animation, multiple material maps, skeletal deformation, Boolean operations, and retopology.
+- Use `metallic_roughness` for linear roughness (green) and metallic (blue). Both multiply their factors, so set `rough=1.` to use the full green range. For a tangent-space normal map, pass `normal` and optionally `normal_scale`. All three map inputs accept file paths or encoded PNG/JPEG bytes and share `uv`. The viewer generates tangents. Check seams after import.
+- `Model.save(path)` creates a new static GLB. Use an editor for scene hierarchies, complex UVs, animation, additional UV sets, skeletal deformation, Boolean operations, and retopology.
 
 ## Read the reports
+
+Run `python -B scripts/material_audit.py out/model.glb` to inspect embedded material maps. Read the minimum, 5th percentile, median, 95th percentile and maximum over each complete texture. Unused texels count. Vertex tint is reported separately for textured surfaces. Reserve `--dry-cone` for the [included specimen](pine.md). Its regression limits are specific to this example.
 
 **Mesh.** The exit codes for `mesh_audit.py` are 0 for a pass, 1 for a detected error, and 2 for unsupported structure or a read failure. Open boundaries are allowed unless `--closed` is set. The `indexed_edges` fields preserve index splits. The `base` check joins exact XYZ matches within each mesh. This helps distinguish a UV seam from an actual split but can also merge touching surfaces. Inspect `faces_opposing_mean_normal` and `zero_normals`. Orientation uses total signed volume, so one inverted part can be masked.
 

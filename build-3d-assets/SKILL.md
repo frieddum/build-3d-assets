@@ -18,7 +18,7 @@ Identify the features that make this particular subject recognizable and what th
 
 1. **Study the reference.** Mark the key view, main axis, extremes, distinctive gaps, contacts, and a few unique features. For a written brief, establish proportions and one defining shape. See [Reference matching](references/matching.md) for cameras, masks, and ambiguous areas.
 2. **Choose a construction for each part.** Block out the major forms and spaces between them. Check the profile, back, and three-quarter views without texture. Then refine cross sections, fit, edge thickness, and secondary relief. Read [Building the form](references/modeling.md) for techniques and common failure modes. For living forms, faces, clothing, and motion, see [Organic forms and characters](references/organic.md).
-3. **Develop the surface.** Separate silhouette changes, surface relief, and color. Give each material a characteristic response to moving light. Compare against a matte version. See [Materials, UVs, and lighting](references/surface.md).
+3. **Develop the surface.** Identify the material and finish from the reference. Decide which cues to preserve or simplify for the requested style. Separate pigment, relief, and reflection. Reimport the asset, inspect clay and unlit base color, then rotate it under different lights. See [Materials, UVs, and lighting](references/surface.md).
 4. **Inspect actual renders.** For each visible defect, identify the angle, location, likely cause, and correction. Fix the main issue, repeat the shot with the same camera, and inspect an adjacent view. Verify that the improvement survives export. Work through correctable discrepancies that matter at the intended viewing scale.
 5. **Deliver a usable asset.** Reimport the final file and check materials, attachments, and the interactions you claim to support. Apply the relevant [delivery checks](references/delivery.md). Show the most informative angle and, where possible, a second view that reveals depth. Link the model and editable source. Summarize the tests performed and meaningful limitations. Say explicitly when you have only verified file structure.
 
@@ -33,6 +33,7 @@ Paths are relative to the skill folder. Read the [tool guide](references/tools.m
 | Explore offset sections, pattern, and a scalloped lampshade rim | [lamp.py](scripts/lamp.py) |
 | Reconstruct a pine cone from one photograph using scale annotations, relief, and UVs | [Pine cone walkthrough](references/pine.md) |
 | Check indices, degenerate faces, seams, normals, textures, and morph extremes | [mesh_audit.py](scripts/mesh_audit.py) |
+| Decode embedded maps, check channels and inspect roughness and normal ranges | [material_audit.py](scripts/material_audit.py) |
 | Reimport a GLB, inspect joints, and render seven standard views or a custom view with and without materials | [review_blender.py](scripts/review_blender.py) |
 | Measure the mismatch between two registered silhouettes and locate the worst regions | [compare.py](scripts/compare.py) |
 

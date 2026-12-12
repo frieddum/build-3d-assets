@@ -18,4 +18,6 @@ The pine cone example uses Python 3.10+, NumPy, and OpenCV. You'll also need Ble
 
 On the [comparison page](https://frieddum.github.io/herbarium-studio/compare/), choose the first button in the model selector (built with the skill). The script builds this static model with 200,960 triangles. We traced 46 visible patches by hand and estimated the back from the visible structure. The photo doesn't establish the species or physical dimensions.
 
+The dry scales have separate maps for color, roughness and fine relief. Try moving the light along the ridges. Use the photo button for the original reference. The [material audit](build-3d-assets/scripts/material_audit.py) checks the channels in an exported GLB. The [surface guide](build-3d-assets/references/surface.md) shows how to judge the result under different lights.
+
 The annotations fit the included [Pine cone2 photograph](https://commons.wikimedia.org/wiki/File:Pine_cone2.jpg) (CC0). Trace the outline and features again for another photo. The second button selects an earlier version with moving scales. The three numerical buttons select levels of detail for the Tripo model. Both are separate from this download.
