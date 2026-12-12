@@ -1,45 +1,45 @@
-# Источники методик
+# Methods and further reading
 
-Ссылки ведут к описаниям отдельных приёмов. Для работы «Мастерской 3D» устанавливать эти навыки не требуется. Все скрипты в папке `scripts` написаны для этого пакета самостоятельно. Код из перечисленных репозиториев в комплект не копировался.
+These resources describe individual techniques. You can use 3D Workshop independently. The scripts in this package were written for it and contain no code copied from the repositories below.
 
-## Сопоставление с фотографией
+## Matching a photograph
 
-| Источник | Что пригодилось в [работе с референсом](matching.md) |
+| Reference | Application to [reference matching](matching.md) |
 |---|---|
-| [1Pio · Blender Workbench](https://github.com/1Pio/blender-workbench) | Сравнивать контуры и проекции внутренних ориентиров по отдельным участкам. Проверять, объясняется ли расхождение положением камеры. |
-| [majidmanzarpour · Blender Image to 3D](https://github.com/majidmanzarpour/blender-game-skills/blob/main/skills/blender-image-to-3d/SKILL.md) | Фиксировать камеру, сравнивать силуэт и профиль ширины до детализации, отмечать восстановленные по предположению участки. |
-| [colinurbs · Reference Modeling](https://github.com/colinurbs/claude-modeling-skills/blob/main/skills/reference-modeling/SKILL.md) | Проверять, как меняется глубина поперечных сечений. После исправления одного вида повторно сверять остальные. |
+| [1Pio · Blender Workbench](https://github.com/1Pio/blender-workbench) | Compare outlines and projected landmarks region by region. Check whether camera placement explains the mismatch. |
+| [majidmanzarpour · Blender Image to 3D](https://github.com/majidmanzarpour/blender-game-skills/blob/main/skills/blender-image-to-3d/SKILL.md) | Lock the camera, compare silhouette and width profile before detailing, and mark inferred regions. |
+| [colinurbs · Reference Modeling](https://github.com/colinurbs/claude-modeling-skills/blob/main/skills/reference-modeling/SKILL.md) | Check how section depth changes. After correcting one view, revisit the others. |
 
-## Конструкция и сетка
+## Construction and topology
 
-| Источник | Что пригодилось в [построении формы](modeling.md) |
+| Reference | Application to [form construction](modeling.md) |
 |---|---|
-| [Scenario Labs · Hard Surface](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-hard-surface/SKILL.md) | Искать причину исчезновения фаски после выреза, проверять короткие рёбра и заломы блика. |
-| [Rwijngaarden · Hard-Surface Modeling](https://github.com/Rwijngaarden/blender_skills/blob/main/skills/blender-hardsurface-modeling/SKILL.md) | Учитывать масштаб объекта при выборе ширины фаски, согласовывать порядок вычитания, скругления и обработки нормалей. |
-| [Rwijngaarden · Retopology & UVs](https://github.com/Rwijngaarden/blender_skills/blob/main/skills/blender-retopology-uv/SKILL.md) | Направлять петли сетки с учётом сгиба, выбирать малозаметные места для швов и выдерживать отступы между UV-островами. |
+| [Scenario Labs · Hard Surface](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-hard-surface/SKILL.md) | Diagnose disappearing bevels after a cut. Check short edges and kinks in highlights. |
+| [Rwijngaarden · Hard-Surface Modeling](https://github.com/Rwijngaarden/blender_skills/blob/main/skills/blender-hardsurface-modeling/SKILL.md) | Account for object scale when choosing bevel width. Coordinate Boolean operations, rounding, and normal adjustments. |
+| [Rwijngaarden · Retopology & UVs](https://github.com/Rwijngaarden/blender_skills/blob/main/skills/blender-retopology-uv/SKILL.md) | Route loops for deformation, hide seams, and leave padding between UV islands. |
 
-## Органика и движение
+## Organic forms and movement
 
-| Источник | Что пригодилось в [работе с органикой и персонажами](organic.md) |
+| Reference | Application to [organic forms and characters](organic.md) |
 |---|---|
-| [Scenario Labs · Sculpting](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-sculpting/SKILL.md) | Намечать скулы и челюсть локальными плоскостями. Оценивать крупные формы на матовом рендере перед добавлением мелких складок. |
-| [EL4CTEO · Sculpting](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-sculpting/SKILL.md) | Подбирать способ перестроения сетки под масштаб деталей, учитывать ограничения интерактивных кистей в фоновом процессе. |
-| [ifBars · Blender Character Workflow](https://github.com/ifBars/blender-agent-studio/blob/main/plugins/blender-agent-studio/skills/blender-character-workflow/SKILL.md) | Проверять посадку одежды и аксессуаров, сохранение объёма при сгибе и скручивании. Повторять характерные позы после экспорта. |
-| [nicksonthc · Procedural Vegetation](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-procedural-vegetation/SKILL.md) | Размещать растительность группами, упрощать дальнюю листву и проверять тени от вырезанных по альфа-каналу листьев. |
+| [Scenario Labs · Sculpting](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-sculpting/SKILL.md) | Establish cheek and jaw planes. Check large forms in clay before adding fine creases. |
+| [EL4CTEO · Sculpting](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-sculpting/SKILL.md) | Select remeshing techniques for the detail scale and account for brush limitations in background mode. |
+| [ifBars · Blender Character Workflow](https://github.com/ifBars/blender-agent-studio/blob/main/plugins/blender-agent-studio/skills/blender-character-workflow/SKILL.md) | Inspect clothing fit, accessories, and volume during bending and twisting. Recheck key poses after export. |
+| [nicksonthc · Procedural Vegetation](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-procedural-vegetation/SKILL.md) | Group vegetation, simplify distant foliage, and inspect shadows from alpha-cutout leaves. |
 
-## Материалы и освещение
+## Materials and lighting
 
-| Источник | Что пригодилось для [поверхности, UV и света](surface.md) |
+| Reference | Application to [materials, UVs, and lighting](surface.md) |
 |---|---|
-| [Scenario Labs · Texturing and Shading](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-texturing-shading/SKILL.md) | Разделять основной материал и поверхностные изменения. Подбирать масштаб масок под размер следов износа. |
-| [EL4CTEO · Physically Based Materials](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-pbr-materials/SKILL.md) | Различать цветовые карты и линейные данные, проверять каналы ORM и ориентацию карты нормалей. |
-| [Scenario Labs · UV Unwrapping and Baking](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-uv-baking/SKILL.md) | Сверять плотность текстуры и искажения на тестовой сетке, настраивать оболочку захвата при переносе рельефа. |
-| [Scenario Labs · Lighting and Rendering](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-lighting-rendering/SKILL.md) | При фиксированной камере последовательно выставлять рисующий, заполняющий и контровой свет, затем оценивать тон и читаемость силуэта. |
+| [Scenario Labs · Texturing and Shading](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-texturing-shading/SKILL.md) | Separate the base material from surface variation. Match mask scale to the size of wear marks. |
+| [EL4CTEO · Physically Based Materials](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-pbr-materials/SKILL.md) | Distinguish color maps from linear data. Check ORM channels and normal-map orientation. |
+| [Scenario Labs · UV Unwrapping and Baking](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-uv-baking/SKILL.md) | Inspect density and distortion using a checker pattern. Fit the baking cage when transferring relief. |
+| [Scenario Labs · Lighting and Rendering](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-lighting-rendering/SKILL.md) | Lock the camera and add key, fill, and rim lights in sequence. Check tone and silhouette. |
 
-## Проверка и экспорт
+## Validation and export
 
-| Источник | Что пригодилось для [проверки и выпуска](delivery.md) |
+| Reference | Application to [validation and delivery](delivery.md) |
 |---|---|
-| [Rwijngaarden · Asset QA](https://github.com/Rwijngaarden/blender_skills/blob/main/skills/blender-asset-qa/SKILL.md) | Совмещать осмотр с нескольких сторон с проверкой нормалей, вырожденных граней, открытых краёв и оторванных деталей. |
-| [nicksonthc · Blender to GLB for Three.js](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-blender-glb-pipeline/SKILL.md) | Согласовывать оси, единицы и точки крепления. Проверять габариты, UV и родительские преобразования в веб-сцене. |
-| [Руководство Blender · glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) | Сверять поддерживаемые схемы материалов и упаковку каналов. Учитывать разделение вершин на UV-швах и резких гранях при экспорте. |
+| [Rwijngaarden · Asset QA](https://github.com/Rwijngaarden/blender_skills/blob/main/skills/blender-asset-qa/SKILL.md) | Combine multiple views with checks for normal issues, degenerate faces, open edges, and detached parts. |
+| [nicksonthc · Blender to GLB for Three.js](https://github.com/nicksonthc/ghibli-threejs/blob/main/skills/threejs-blender-glb-pipeline/SKILL.md) | Align axes, units, and attachments. Inspect dimensions, UVs, and parent transforms in the web scene. |
+| [Blender Manual · glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) | Check supported material configurations and channel packing. Allow for vertex splits at UV seams and sharp edges on export. |

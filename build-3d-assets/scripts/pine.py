@@ -240,7 +240,7 @@ def build(photo):
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description="Собрать шишку по разметке единственного снимка Pine_cone2.jpg")
+    cli = argparse.ArgumentParser(description="Build a pine cone from the annotations for the bundled Pine_cone2.jpg photo")
     cli.add_argument("photo", type=Path)
     cli.add_argument("output", type=Path)
     args = cli.parse_args()

@@ -1,46 +1,46 @@
 ---
 name: build-3d-assets
-description: Создание, переделка и проверка настоящих 3D-моделей по фото, эскизу или описанию. Используй для предметов, техники, органики, растений, персонажей и окружения в Blender, Three.js или другом 3D-редакторе, для подготовки GLB, исправления пропорций, стыков, сетки, UV, материалов и освещения. Подходит для запросов «сделай в 3D», «слишком примитивно», «выглядит пластиковым», «похоже только спереди». Для одиночной 2D-иллюстрации без модели этот навык не нужен.
+description: Create, refine, and check 3D assets from photos, sketches, or descriptions. Use for props, machinery, plants, characters, and environments in Blender, Three.js, or another 3D editor. Covers GLB delivery, proportions, joints, topology, UVs, materials, and lighting. Useful when a model looks too simple, looks plastic, or only matches from the front. Skip for a standalone 2D illustration.
 ---
 
-# Мастерская 3D
+# 3D Workshop
 
-Веди работу как художник по модели. Сначала определи, за счёт каких признаков узнаётся конкретный объект и что зритель сможет с ним делать. Сохраняй редактируемое построение, пока не проверишь результат в целевой среде. Общайся на языке пользователя.
+Identify the features that make this particular subject recognizable and what the viewer needs to do with it. Keep an editable construction until the asset passes inspection in its intended environment. Respond in the user's language.
 
-## Выбор способа
+## Choose an approach
 
-- Если дана сцена, проверь её единицы, оси, коллекции, существующие материалы и точку входа. Изменяй нужные объекты в рабочей версии. Для отдельного теста годится чистый фоновый процесс.
-- Если нужен файл, выбери исходник, удобный для правок. При отсутствии требований для вращаемого предмета подойдёт GLB с исходным скриптом или проектом. Для персонажа учитывай деформации, для печати — толщины и связность, для интерактива — фактический размер в кадре и время загрузки. Уважай заданный стиль, включая намеренную условность.
-- Действуй локально имеющимися средствами. Для параметрических форм здесь есть собственная библиотека на Python. В Blender используй доступный интерфейс или фоновый запуск. Для любой другой среды перенеси методы построения и проверок. Этот пакет не требует аккаунта, сетевого сервиса или других навыков.
-- Если существенный выбор нельзя вывести из задачи, задай один конкретный вопрос. Для обратимых решений используй разумное допущение и обозначь его, если оно влияет на результат. Масштаб с фотографии без мерки остаётся оценкой.
+- In an existing scene, inspect units, axes, collections, materials, and the entry point. Edit a working version of the requested objects. A clean background process is useful for isolated tests.
+- Choose an editable source suited to the deliverable. For an orbitable object without other requirements, provide a GLB and the source script or project. Consider deformation for characters, thickness and connectivity for printing, and projected size and frame time for interactive work. Respect intentional stylization.
+- Use available local tools. The included Python library handles parametric forms. For Blender, use its available interface or a background process. Port the construction and validation methods to other environments as needed. The package works independently of online services, accounts, and other skills.
+- Ask one focused question if a consequential choice cannot be inferred. For reversible choices, use a reasonable assumption and disclose it if it affects the result. Physical scale inferred from a photo without a known measurement is approximate.
 
-## Рабочий цикл
+## Workflow
 
-1. **Разбери образец.** Отметь опорный ракурс, общую ось, крайние точки, характерные просветы, точки контакта и несколько уникальных деталей. При описании без фото задай пропорции и один выразительный признак формы. Для сверки камеры, масок и неоднозначных участков см. [Работа с референсом](references/matching.md).
-2. **Выбери конструкцию по частям.** Сделай крупные объёмы и промежутки между ними. Проверь в профиль, сзади и в три четверти без фактуры. Затем задай переходы сечения, посадку деталей, толщину края и вторичный рельеф. Приёмы и типичные ошибки разобраны в [Построении формы](references/modeling.md). Для живых форм, лиц, одежды и движения открой [Органику и персонажей](references/organic.md).
-3. **Уточни поверхность.** Раздели изменения силуэта, поверхностный рельеф и цвет. Дай каждому материалу узнаваемый отклик на перемещение света. Сравни с матовой версией. См. [Материалы, UV и свет](references/surface.md).
-4. **Посмотри на результат.** Открой реальные рендеры. Для каждой заметной ошибки назови ракурс, место, предполагаемую причину и действие. Исправь главный дефект, повтори тот же кадр с прежней камерой и проверь соседний вид. Убедись, что улучшение сохранилось после экспорта. Продолжай, пока остаются исправимые расхождения, важные в заданном масштабе.
-5. **Отдай пригодный результат.** Проверь финальный файл повторным импортом, включая материалы, привязки и заявленные действия. Для своей цели применяй [Проверку и выпуск](references/delivery.md). Покажи самый показательный ракурс и по возможности второй, где видна глубина. Дай путь к модели и исходнику, коротко перечисли реальные проверки и существенные ограничения. Если проверена лишь структура файла, прямо скажи, что внешний вид не проверен.
+1. **Study the reference.** Mark the key view, main axis, extremes, distinctive gaps, contacts, and a few unique features. For a written brief, establish proportions and one defining shape. See [Reference matching](references/matching.md) for cameras, masks, and ambiguous areas.
+2. **Choose a construction for each part.** Block out the major forms and spaces between them. Check the profile, back, and three-quarter views without texture. Then refine cross sections, fit, edge thickness, and secondary relief. Read [Building the form](references/modeling.md) for techniques and common failure modes. For living forms, faces, clothing, and motion, see [Organic forms and characters](references/organic.md).
+3. **Develop the surface.** Separate silhouette changes, surface relief, and color. Give each material a characteristic response to moving light. Compare against a matte version. See [Materials, UVs, and lighting](references/surface.md).
+4. **Inspect actual renders.** For each visible defect, identify the angle, location, likely cause, and correction. Fix the main issue, repeat the shot with the same camera, and inspect an adjacent view. Verify that the improvement survives export. Work through correctable discrepancies that matter at the intended viewing scale.
+5. **Deliver a usable asset.** Reimport the final file and check materials, attachments, and the interactions you claim to support. Apply the relevant [delivery checks](references/delivery.md). Show the most informative angle and, where possible, a second view that reveals depth. Link the model and editable source. Summarize the tests performed and meaningful limitations. Say explicitly when you have only verified file structure.
 
-## Инструменты в комплекте
+## Included tools
 
-Пути отсчитываются от этой папки. В [Руководстве по инструментам](references/tools.md) есть команды запуска и ограничения. Читай его при первом применении скриптов.
+Paths are relative to the skill folder. Read the [tool guide](references/tools.md) before first use for commands and limitations.
 
-| Задача | Инструмент |
+| Task | Tool |
 |---|---|
-| Построить поверхность вращения, рукоять, изогнутый профиль или оболочку с меняющимся сечением, сохранить GLB | [forms.py](scripts/forms.py) |
-| Проверить установку и изучить редактируемый пример полого сосуда с носиком, рёбрами и ручкой | [demo.py](scripts/demo.py) |
-| Разобрать перемещение оси сечений, узор и волнистый край плафона на второй модели | [lamp.py](scripts/lamp.py) |
-| Повторить пример построения шишки по одному снимку с разметкой чешуек, рельефом и UV | [Разбор шишки](references/pine.md) |
-| Проверить индексы, вырожденные грани, швы, нормали, текстуры и крайние формы морфинга | [mesh_audit.py](scripts/mesh_audit.py) |
-| Вновь импортировать GLB, проверить стыки, снять семь стандартных видов и свой ракурс с материалами и без них | [review_blender.py](scripts/review_blender.py) |
-| Измерить расхождения двух зарегистрированных силуэтов и найти худшие области | [compare.py](scripts/compare.py) |
+| Build a surface of revolution, handle, curved profile, or varying cross section and save a GLB | [forms.py](scripts/forms.py) |
+| Check setup with an editable hollow pitcher, spout, fluting, and handle | [demo.py](scripts/demo.py) |
+| Explore offset sections, pattern, and a scalloped lampshade rim | [lamp.py](scripts/lamp.py) |
+| Reconstruct a pine cone from one photograph using scale annotations, relief, and UVs | [Pine cone walkthrough](references/pine.md) |
+| Check indices, degenerate faces, seams, normals, textures, and morph extremes | [mesh_audit.py](scripts/mesh_audit.py) |
+| Reimport a GLB, inspect joints, and render seven standard views or a custom view with and without materials | [review_blender.py](scripts/review_blender.py) |
+| Measure the mismatch between two registered silhouettes and locate the worst regions | [compare.py](scripts/compare.py) |
 
-Скрипты можно запускать независимо. Не трать время на установку всего набора, если задача решается средствами проекта. Храни результаты в проекте, вне каталога навыка. При передаче пакета сохраняй структуру каталогов. [Источники методик](references/sources.md) нужны для углубления в конкретную технику.
+Run the tools independently. Use the project's own tools where they already cover the task. Save results in the project outside the skill directory. Preserve the folder structure when distributing the package. Consult [method references](references/sources.md) for deeper treatment of individual techniques.
 
-## Что должно остановить сдачу
+## Issues to resolve before delivery
 
-- Сходство исчезает при отключении текстуры или повороте камеры, хотя заказан объёмный предмет. Проверь профиль, глубину, отверстия и оборот.
-- Объект собран из легко узнаваемых примитивов с одинаковыми скруглениями, хотя на образце видны переходы формы и разный характер кромок. Перестрой сечения.
-- Материал маскирует дефект, деталь висит, стык движется сам по себе или характерная выемка залита. Вернись к геометрии и опоре.
-- Единственный аргумент за готовность — число полигонов, зелёный статус скрипта или удачный кадр. Проверь то, что пользователь увидит при реальном использовании.
+- If the subject loses its likeness when the camera turns or textures are disabled, check the profile, depth, holes, and back.
+- If recognizable primitives and uniform rounding obscure the intended construction, rebuild the cross sections.
+- If material hides a defect, a part floats, a joint drifts, or a distinctive notch is filled, correct the geometry and attachment.
+- A polygon count, a passing script, or a single flattering angle gives limited evidence. Test the views and actions the user will actually see.

@@ -24,47 +24,47 @@ VIEWS = {"front": (0, -1, 0), "right": (1, 0, 0), "back": (0, 1, 0),
 
 def parse():
     if "--" not in sys.argv:
-        raise ValueError("После имени скрипта укажите -- MODEL.glb OUTDIR")
+        raise ValueError("Pass -- MODEL.glb OUTDIR after the script name")
     stop = sys.argv.index("--")
     cli = argparse.ArgumentParser(
         prog="blender --background --factory-startup --disable-autoexec --python-exit-code 1 "
              "--python review_blender.py --",
-        description="Проверка GLB в Cycles CPU. Прозрачные PNG в одном масштабе и camera.json. "
-                    "Существующие файлы сохраняются. Оси Blender после импорта, вверх +Z.")
-    cli.add_argument("model", type=Path, help="Локальный GLB со встроенными ресурсами")
-    cli.add_argument("outdir", type=Path, help="Папка нового прогона")
-    cli.add_argument("--size", type=int, default=512, help="Сторона PNG в пикселях (512)")
-    cli.add_argument("--samples", type=int, default=6, help="Число выборок Cycles (6)")
+        description="Inspect a GLB in Cycles on the CPU. Write transparent PNGs at one scale and camera.json. "
+                    "Existing files are preserved. Coordinates use Blender axes after import, with +Z up.")
+    cli.add_argument("model", type=Path, help="Local GLB with embedded resources")
+    cli.add_argument("outdir", type=Path, help="Output folder for a new run")
+    cli.add_argument("--size", type=int, default=512, help="PNG side length in pixels (default 512)")
+    cli.add_argument("--samples", type=int, default=6, help="Cycles sample count (default 6)")
     cli.add_argument("--views", default="front,right,back,top,hero",
-                     help="Ракурсы через запятую из " + ", ".join(VIEWS))
+                     help="Comma-separated views chosen from " + ", ".join(VIEWS))
     cli.add_argument("--eye", nargs=3, type=float, metavar=("X", "Y", "Z"),
-                     help="Направление от центра к камере в осях Blender для ракурса custom")
+                     help="Direction from center to camera in Blender coordinates for the custom view")
     cli.add_argument("--mode", choices=["clay", "material", "both"], default="both",
-                     help="Матовый рельеф, исходные материалы или оба режима (по умолчанию)")
-    cli.add_argument("--width", type=float, help="Ширина кадра в мировых единицах Blender")
+                     help="Matte clay, original materials, or both (default)")
+    cli.add_argument("--width", type=float, help="Frame width in Blender world units")
     cli.add_argument("--center", nargs=3, type=float, metavar=("X", "Y", "Z"),
-                     help="Центр всех кадров в мире Blender. По умолчанию центр габаритов.")
+                     help="Center of all views in Blender world coordinates. Defaults to the center of the bounds.")
     cli.add_argument("--contact", nargs=2, action="append", default=[], metavar=("A", "B"),
-                     help="Проверить пересечение двух отдельных мешей по именам в Blender. Можно повторять.")
+                     help="Check two distinct meshes for intersections using their Blender names. Repeatable.")
     args = cli.parse_args(sys.argv[stop + 1:])
     if not (bpy.app.background and not bpy.data.filepath
             and {"--factory-startup", "--disable-autoexec"}.issubset(sys.argv[:stop])):
-        cli.error("Требуется новый процесс Blender с --background --factory-startup --disable-autoexec")
+        cli.error("Start a fresh Blender process with --background --factory-startup --disable-autoexec")
     args.views = [v.strip() for v in args.views.split(",")]
     if args.eye is not None:
         if not (1e-8 < math.hypot(*args.eye) < 1e8):
-            cli.error("Для --eye нужен ненулевой вектор направления")
+            cli.error("--eye requires a nonzero direction vector")
         VIEWS["custom"] = tuple(args.eye)
         if "custom" not in args.views:
             args.views.append("custom")
     if not all(v in VIEWS for v in args.views) or len(set(args.views)) != len(args.views):
-        cli.error("Укажите известные ракурсы без повторов")
+        cli.error("Choose supported views without duplicates")
     if args.size < 8 or args.samples < 1:
-        cli.error("Нужны --size от 8 и --samples от 1")
+        cli.error("--size must be at least 8 and --samples at least 1")
     if args.width is not None and (not math.isfinite(args.width) or args.width <= 0):
-        cli.error("--width должна быть положительным числом")
+        cli.error("--width must be positive")
     if args.center and not all(map(math.isfinite, args.center)):
-        cli.error("Координаты --center должны быть конечными числами")
+        cli.error("--center coordinates must be finite")
     args.model = args.model.resolve(strict=True)
     args.outdir = args.outdir.resolve()
     return args
@@ -75,18 +75,18 @@ def validate_glb(path):
         magic, version, length, size, kind = struct.unpack("<4sIII4s", f.read(20))
         if (path.suffix.lower() != ".glb" or magic != b"glTF" or version != 2 or kind != b"JSON"
                 or length != path.stat().st_size or size > length - 20):
-            raise ValueError("Нужен корректный GLB версии 2")
+            raise ValueError("Expected a valid GLB version 2 file")
         doc = json.loads(f.read(size))
     for field in ("buffers", "images"):
         for resource in doc.get(field, []):
             if "uri" in resource and not resource["uri"].startswith("data:"):
-                raise ValueError("Внешние ресурсы не поддерживаются. Встройте их в GLB.")
+                raise ValueError("External resources are unsupported. Embed them in the GLB.")
 
 
 def enum(obj, field, value):
     valid = [item.identifier for item in obj.bl_rna.properties[field].enum_items]
     if value not in valid:
-        raise ValueError(f"{field}={value} отсутствует в Blender {bpy.app.version_string}, варианты {valid}")
+        raise ValueError(f"{field}={value} is unavailable in Blender {bpy.app.version_string}. Available options are {valid}")
     setattr(obj, field, value)
 
 
@@ -95,7 +95,7 @@ def import_vertices(path):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     result = bpy.ops.import_scene.gltf(filepath=str(path), import_pack_images=True)
     if "FINISHED" not in result:
-        raise RuntimeError(f"Ошибка импорта GLB {result}")
+        raise RuntimeError(f"GLB import failed with result {result}")
     scene = bpy.context.scene
     for obj in scene.objects:
         if obj.type in {"LIGHT", "CAMERA"}:
@@ -112,10 +112,10 @@ def import_vertices(path):
         obj.data.vertices.foreach_get("co", vertices.ravel())
         chunks.append(vertices @ matrix[:3, :3].T + matrix[:3, 3])
     if not chunks:
-        raise ValueError("В сцене отсутствуют видимые полигональные поверхности")
+        raise ValueError("The scene contains no visible mesh surfaces")
     points = np.concatenate(chunks)
     if not np.isfinite(points).all() or np.ptp(points, axis=0).max() <= 0:
-        raise ValueError("Некорректные координаты или нулевой размер модели")
+        raise ValueError("Invalid coordinates or zero-size model")
     return scene, points
 
 
@@ -126,7 +126,7 @@ def contact_report(scene, pairs):
     cache = {}
     def surfaces(key):
         if key not in names:
-            raise ValueError(f"Нет меша {key!r}. Доступны {names}")
+            raise ValueError(f"Mesh {key!r} was not found. Available meshes are {names}")
         if key not in cache:
             obj = scene.objects[key].evaluated_get(deps)
             mesh = obj.data
@@ -159,7 +159,7 @@ def contact_report(scene, pairs):
     checks = []
     for first, second in pairs:
         if first == second:
-            raise ValueError("Для проверки нужны два разных объекта")
+            raise ValueError("Select two distinct objects for a contact check")
         a, pa, _ = surfaces(first)
         b, pb, fb = surfaces(second)
         hits = a.overlap(b)
@@ -227,7 +227,7 @@ def set_studio(scene, report):
     try:
         scene.render.engine = "CYCLES"
     except TypeError as exc:
-        raise RuntimeError("Для этого просмотра необходим Cycles") from exc
+        raise RuntimeError("This preview requires Cycles") from exc
     enum(scene.cycles, "device", "CPU")
     scene.cycles.samples = report["samples"]
     scene.cycles.use_denoising = report["samples"] > 1
@@ -288,7 +288,7 @@ def main():
     names = [f"{v}-{m}.png" for v in args.views for m in modes] + ["camera.json"]
     args.outdir.mkdir(parents=True, exist_ok=True)
     if any((args.outdir / name).exists() for name in names):
-        raise FileExistsError("Файлы проверки уже существуют. Выберите другую папку.")
+        raise FileExistsError("Review files already exist. Choose a different folder.")
     scene, points = import_vertices(args.model)
     report = camera_plan(points, args)
     report.update(contact_report(scene, args.contact))
@@ -310,7 +310,7 @@ def main():
                 bpy.context.view_layer.material_override = clay if mode == "clay" else None
                 scene.render.filepath = str(stage / f"{view}-{mode}.png")
                 if "FINISHED" not in bpy.ops.render.render(write_still=True):
-                    raise RuntimeError(f"Не удалось отрисовать {view} {mode}")
+                    raise RuntimeError(f"Failed to render {view} in {mode} mode")
         (stage / "camera.json").write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
         for name in names:
             with (stage / name).open("rb") as src, (args.outdir / name).open("xb") as dst:

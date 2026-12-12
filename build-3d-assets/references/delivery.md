@@ -1,42 +1,42 @@
-# Проверка и выпуск
+# Validation and delivery
 
-## Выбери проверку под задачу
+## Match the checks to the deliverable
 
-| Куда идёт модель | Критичное свойство | Как проверить |
+| Destination | Critical property | How to check |
 |---|---|---|
-| Предметный рендер | Непрерывность бликов, масштаб микрорельефа и убедительность стыков | Сохрани кадр в конечном разрешении и фрагмент крупным планом, смести источник, смени фон |
-| Вращаемый GLB | Оборот, низ, единицы, материалы и центр вращения | Заново загрузи экспорт в чистой сцене и целевом просмотрщике, поверни на полный оборот, приблизь, проверь низ |
-| Игра, сайт, мобильный экран | Вид с рабочей дистанции, стоимость загрузки и отрисовки | Измерь объём файла, число вызовов отрисовки, размер текстур и время кадра на доступном устройстве. Проверь переходы LOD |
-| Анимация | Деформация, опора, шарниры, имена действий | Открой экспорт, проверь начало, середину, самые сложные позы и петлю при наличии, включая прикреплённые детали |
-| Печать | Масштаб, объём, стенки, технологические просветы, посадка и опоры | Проверь модель сечениями и послойным просмотром в подходящем слайсере с учётом материала и процесса. Без таких данных укажи, что печать не проверена |
+| Product render | Highlight continuity, surface detail at scale, and convincing joints | Save a final-resolution frame and a close-up, move the light, then change the background |
+| Orbitable GLB | Back, underside, units, materials, and pivot | Reimport into a clean scene and the target viewer, rotate through 360°, zoom, and look underneath |
+| Game, web, or mobile | Appearance at working distance, load time, and render cost | Measure file size, draw calls, texture dimensions, and frame time on an available device. Inspect LOD transitions |
+| Animation | Deformation, support, hinges, and action names | Open the export and check the start, midpoint, most demanding poses, and any loop, including attachments |
+| Printing | Scale, volume, walls, process clearances, fit, and supports | Inspect cross sections and individual layers in a suitable slicer for the intended process and material. If these are unknown, report printing as unverified |
 
-## Проверка, которая меняет решение
+## Checks that guide revisions
 
-**Сначала кадры.** Поставь бок о бок опорный вид и модель в одном ракурсе. Дополнительно посмотри фасад, профиль, обратную сторону, вид сверху и увеличенный стык. Выбирай дополнительные виды по риску. У стула проверь концы всех ножек относительно пола, у сосуда загляни внутрь, у персонажа открой профиль кисти и область под челюстью. Матовый режим показывает форму, каркас — распределение полигонов, цветные идентификаторы частей — ошибочную сборку. Сетку оценивай и без просвечивания задних граней.
+**Inspect the views.** Place the reference beside the model at the same angle. Also inspect front, profile, back, top, and a close-up of a joint. Choose extra views for likely failures. Check each chair leg against the floor, look into a vessel, or inspect a character's hand in profile and the area under the jaw. Clay reveals shape, wireframe shows polygon distribution, and colored part IDs reveal assembly mistakes. Check the wireframe with hidden edges suppressed as well.
 
-**Затем измерение.** В целевых координатах измерь габариты, опоры и зазоры. Вырожденные треугольники, перевёрнутые оболочки, незадействованные вершины, совпадающие поверхности и неверный порядок обхода диагностируй раздельно. Перед слиянием различи UV-шов, намеренный разрыв нормалей и разрыв самой формы. Проверь результат преобразований с отрицательным масштабом. Положительный общий объём не доказывает правильность каждой части.
+**Measure.** Check dimensions, supports, and gaps in target coordinates. Diagnose degenerate triangles, reversed shells, unused vertices, coincident surfaces, and incorrect winding separately. Before welding, distinguish UV seams, intentional normal splits, and actual cracks. Inspect transforms with negative scale. Positive total volume can mask an inverted component.
 
-**Стыки.** Укажи ожидаемый тип отношения для нужных пар. Две области пересечения у накладной ручки допустимы в визуализации. Для сборочной модели пересечение может быть браком. Проверь, в каких местах произошёл контакт. Нулевая дистанция на одном конце не доказывает крепление второго. Открытая кромка ткани, корешок отдельного лепестка и просвет под клавишей требуют разных решений. Для опорной плоскости рассчитай знаковое расстояние от каждой опоры отдельно.
+**Inspect joints.** For each relevant pair, identify the intended relationship. Two regions of intersection can be appropriate for a pitcher handle in a visualization and unacceptable in a manufacturing assembly. Locate each contact. Contact at one end says little about the other end. Treat an open fabric hem, a petal base, and clearance under a key individually. Compute signed distances to the support plane for each foot or support.
 
-**Дальше исправление.** Сохрани прежний ракурс. Веди короткую рабочую запись по схеме «видимый дефект → гипотеза → конкретное изменение → повторная проверка». Например, если носик кувшина на виде сверху оказывается сплошным, верни профиль через кромку к внутренней стенке и проверь просвет с двух направлений. Удали исправление, если оно улучшило один вид ценой сломанной конструкции в другом. Не заменяй диагностику очередным увеличением плотности сетки.
+**Revise and retest.** Save the previous camera. Keep a short record of the visible issue, hypothesis, change, and retest. If a spout looks solid from above, return the profile over the lip and down the inner wall. Check the opening from two directions. Rework changes that improve one view at the expense of the structure in another. Identify the cause before increasing mesh density.
 
-## Для Blender, GLB и веба
+## Blender, GLB, and the web
 
-- Сохрани редактируемый исходник до применения разрушающих операций. Отдельно подготовь версию экспорта. Проверь состав выбранной коллекции, масштаб, ориентацию осей, точки вращения, имена узлов и наследование. Удали из экспорта черновые резаки и служебные заглушки. Сохрани используемые зависимости и лицензионные сведения о внешних материалах.
-- После триангуляции количество вершин на GPU может вырасти из-за UV-швов и различных нормалей. Проверь файл, который действительно будет загружаться. Поддержку сжатия и расширений оцени в реальном потребителе. При неподдерживаемом сжатии проверяй геометрию несжатой копии и отдельно загрузку поставляемого файла.
-- В Three.js проверь цветовое пространство текстур, тональное преобразование, окружение, направление нормалей, ориентацию UV, альфа-канал и корректность карт после ручной замены. При инстансинге учитывай цепочку родительских преобразований. Проверь движущиеся вершины в проходе теней и границы отсечения при крайней позе.
-- Оптимизируй конкретное узкое место. Для множества одинаковых объектов проверь инстансинг. Для невидимых деталей снизь плотность сетки. Для проблем с памятью оцени размер распакованных карт. Одна RGBA8-карта 4096 × 4096 занимает около 64 МиБ без mip-уровней. Сжатый размер PNG не отражает этот расход.
-- После каждой оптимизации сравни силуэт, характерную грань и материал на расстоянии перехода и вблизи. Контролируй, что упрощение сохранило стыки, UV и открытые края там, где они нужны.
+- Save an editable source before destructive operations. Prepare an export copy separately. Check the selected collection, scale, axes, pivots, node names, and inheritance. Exclude temporary cutters and helper geometry. Retain dependencies and licensing information for third-party materials.
+- UV seams and split normals can increase the GPU vertex count after triangulation. Inspect the file the viewer will load. Test extensions and compression in the actual consumer. If the audit tool cannot read the compression, audit an uncompressed copy and separately test loading the delivered file.
+- In Three.js, inspect texture color spaces, tone mapping, environment, normal direction, UV orientation, alpha, and any manually replaced maps. Account for the parent transform chain when instancing. Check vertex motion in the shadow pass and culling bounds at extreme poses.
+- Target the measured bottleneck. Try instancing for repeated objects, simplify unseen geometry, and check decoded texture sizes for memory issues. A 4096 × 4096 RGBA8 texture uses about 64 MiB before mip levels, regardless of compressed PNG size.
+- After each optimization, compare the silhouette, a characteristic edge, and material at transition distance and close up. Confirm that joints, UVs, and intentional open edges survived simplification.
 
-## Если модель долго открывается или дёргается при вращении
+## Slow loading or stutter during rotation
 
-1. Начни с чистого браузера и запиши объём ответов до первого кадра с моделью. Отдельно измерь повторный вход, переключение на соседний предмет и вращение. Сравнивай одинаковые режимы при одном размере окна, плотности пикселей и способе рендеринга. Отметь, работала ли видеокарта или программный рендерер. Укажи, учёл ли ты сжатие HTTP. Событие загрузки HTML может сработать до появления предмета.
-2. Открой список сетевых запросов. Если один HTML содержит несколько моделей в Base64, посетитель сразу получает их все. Для сайта вынеси модели в отдельные файлы и загружай по выбору. Уровни детализации могут использовать одни и те же карты. Если фото служит текстурой, передай уже полученные данные также в режим сравнения. Проверь прямую ссылку на нужную модель, быстрые переключения и повтор после обрыва. Для автономного HTML проверь запуск с диска при отключённой сети.
-3. Измерь время кадра во время движения и число отрисовок в покое. Сначала по очереди упрости сетку, снизь разрешение холста и отключи дорогие отражения. Так можно определить, что именно тормозит. При необходимости подменяй только геометрию во время движения и сохраняй материал, систему координат и центр вращения. Верни детализацию при остановке, сильном приближении и просмотре топологии. Если облегчённый вариант не загрузился, оставь доступной основную модель.
-4. Сравни два кадра с одной камеры до и после переключения. Проверь края, стыки, блики, текстуру и отсутствие скачка масштаба. Подтверди число треугольников по вызовам отрисовки или статистике движка. Скачай оригинал через интерфейс и сверь контрольную сумму с исходным файлом.
+1. Start with a clean browser and record bytes received before the first frame showing the model. Measure a return visit, switching to a neighboring object, and rotation separately. Use the same viewport, pixel density, and rendering mode. Report hardware or software rendering and whether the measurement includes HTTP compression. The HTML load event can precede the first visible model.
+2. Inspect network requests. Embedding several Base64 models in one page downloads all of them up front. On a website, load separate model files on selection. Reuse maps between detail levels. When the source photo also supplies a texture, reuse those bytes in comparison mode. Test a deep link, fast switching, and retry after interruption. For a standalone HTML file, open it from disk with the network disabled.
+3. Measure frame time in motion and render count at rest. Test a simpler mesh, lower canvas resolution, and disabled expensive reflections one at a time. If needed, swap just the geometry during motion while keeping the material, coordinate system, and pivot. Restore full detail when stationary, at high zoom, or when inspecting topology. Keep the main model available if the lightweight variant fails to load.
+4. Compare frames from one camera immediately before and after the switch. Check edges, joints, highlights, textures, and apparent scale. Confirm triangle counts from draw calls or engine statistics. Download the original through the UI and compare its checksum with the source file.
 
-В тесте с шишкой на первой странице сразу передавались все варианты весом 45,4 МБ. После разделения файлов для первого кадра понадобились HTML, сетка и один JPEG общим объёмом около 4,6 МБ без сжатия HTTP. Сетка для движения содержала 42 000 треугольников, основная — 200 960. Для другого предмета подбери плотность по силуэту, рабочему масштабу и замерам на целевом устройстве.
+In the pine cone test, the original page transferred all versions up front, totaling 45.4 MB. With separate files, the first visible frame needed HTML, one mesh, and one JPEG, about 4.6 MB before HTTP compression. The motion mesh had 42,000 triangles and the main mesh had 200,960. For another asset, choose density using its silhouette, working scale, and measurements on the target device.
 
-## Краткая сдача
+## Handoff
 
-Приложи нужный формат, доступный исходник и показательный кадр. Если делалось несколько вариантов, укажи, какой открывать первым. Назови выявленное ограничение, например смоделированный по предположению оборот или отсутствие проверки на конкретном телефоне. Не выдавай тест одной позы за проверенную анимацию, рендер в редакторе за проверку в браузере или две замкнутые пересекающиеся детали за готовое изделие для печати.
+Provide the requested format, editable source, and a representative frame. Tell the user which version to open first. Name material limitations, such as a reconstructed back or an untested device. Distinguish a pose check from an animation test, an editor render from a browser test, and two intersecting closed parts from a print-ready solid.

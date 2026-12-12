@@ -1,41 +1,41 @@
-# От референса к объёму
+# From reference to volume
 
-## Определи, что именно воспроизводится
+## Decide what needs to match
 
-Выдели задачу сходства. Для конкретного старого ботинка важны линия подъёма, потерянный люверс, залом кожи и разница в толщинах подошвы. Для дизайна нового ботинка по настроению референса можно менять форму, сохраняя язык масс и материалов. Если даны разные предметы, назначь каждому кадру роль. Один задаёт конструкцию, другой показывает материал, третий помогает понять крепление. Несовместимые фотографии не усредняй молча.
+For a specific worn boot, match the instep, missing eyelet, crease in the leather, and changes in sole thickness. A new boot inspired by the same reference can vary in shape while keeping the proportions and material treatment. If the references show different objects, assign each image a job. One might establish construction, another the finish, a third the attachment. Explain how you resolve incompatible evidence.
 
-В рабочей записи раздели признаки на видимые, выведенные из симметрии или конструкции и придуманные. Когда клиент прислал один снимок, обрати внимание на оборот, низ, внутренние полости и реальную толщину. Сохрани их как независимые параметры. Покажи, что получилось с обратной стороны. Ещё один ракурс проси, только если скрытый признак действительно определяет пригодность модели.
+Distinguish observed features, features inferred from construction or symmetry, and design choices. With a single photo, keep the back, underside, internal cavities, and wall thickness independently adjustable. Show the reverse. Request another angle only if a hidden feature determines whether the asset will work.
 
-## Зафиксируй камеру до детализации
+## Match the camera before detailing
 
-1. Сохрани исходное соотношение сторон и исходное поле кадра. Запиши пересчёт координат при кадрировании. Не растягивай фото отдельно по X и Y.
-2. Отметь вертикали, параллельные в реальности прямые, перекрытия и характер раскрытия круглых сечений. По возможности используй метаданные камеры и одну известную меру. У ортогонального чертежа подбери ширину поля. Если ближний торец заметно больше дальнего или рёбра сходятся, проверь перспективную камеру.
-3. Для круглого торца при слабой перспективе отношение малой оси эллипса к большой примерно равно модулю косинуса угла между нормалью диска и направлением взгляда. Если торец деформирован, ищи другой ориентир. При перспективе и смещении от центра кадра это лишь начальное приближение.
-4. На черновом объёме решай по очереди поворот, смещение и размер в кадре. При перспективе проверь пару «фокусное расстояние и дистанция» по ближним и дальним частям. Одного кадра может хватить для нескольких разных решений. Для определения толщины используй боковой вид или явно зафиксированную гипотезу.
-5. Если все ориентиры в кадре сместились одинаково, сначала проверь камеру и центр объекта. Если ошибка локальная, исправь соответствующее сечение. При сомнении проверь независимый вид. После примерки заморозь камеру, кадр и свет для сравнения версий.
+1. Preserve the original frame and aspect ratio. Record the coordinate transform for any crop. Avoid stretching the photo along one axis.
+2. Mark verticals, lines known to be parallel, overlaps, and how circular sections appear. Use camera metadata and one known dimension where available. For an orthographic drawing, match the field width. If edges converge or the near end appears larger, test a perspective camera.
+3. In weak perspective, the minor-to-major axis ratio of a projected circular face approximates the absolute cosine of the angle between its normal and the viewing direction. Use another landmark for a deformed rim. Perspective and an off-center object make this only a starting estimate.
+4. Use the blockout to solve rotation, translation, and size in frame separately. Check focal length and camera distance together against near and far features. Several combinations can fit a single shot. Establish thickness from a side view or document the assumption.
+5. If all landmarks shift equally, check the camera and object origin first. For a local mismatch, adjust that section. Consult an independent view when uncertain. Lock camera, framing, and light for comparisons between versions.
 
-## Что измерять
+## Measurements
 
-- Размеры целого и расположение характерных экстремумов. Отметь, на какой высоте находится максимальная ширина и насколько ось отходит от прямой.
-- Негативное пространство. Сравни просвет ручки, зазор под аркой, форму промежутка между пальцами, видимую площадь внутренней стенки. Маска должна сохранять отверстия.
-- Внутренние ориентиры. Укажи несколько точек, которые могут сдвинуться при правильном силуэте, например углы глаз, центр шарнира или пик рельефа. Считай расстояние между их проекциями и метками на снимке в пикселях. Для сравнения разных разрешений дели на высоту предмета в кадре.
-- Профиль в глубину. Пройди срезами у основания, на самом широком месте, в зоне смены кривизны и у вершины. Для каждой станции задай ширину, глубину, смещение центра и угол. Удобно хранить таблицу в данных, чтобы корректировать одно свойство за раз.
+- **Overall dimensions and extrema.** Record the height of the widest section and how far the centerline bends.
+- **Negative space.** Compare the opening in a handle, clearance under an arch, gaps between fingers, or the area of visible inner wall. Preserve holes in masks.
+- **Internal landmarks.** Pick features that can move even with an accurate silhouette, such as eye corners, a hinge center, or a crest. Measure pixel distances between projected landmarks and marks on the photograph. Divide by the object's height in pixels for resolution-independent comparisons.
+- **Depth profile.** Sample sections at the base, the widest point, changes of curvature, and the tip. Store width, depth, center offset, and angle at each station in a table you can edit one attribute at a time.
 
-## Как читать несовпадения
+## Diagnose discrepancies
 
-Сравнивай зарегистрированные маски со сходным кадрированием. В `compare.py` границы областей заданы от левого верхнего угла, последние значения X и Y в прямоугольник не входят. Если объект касается рамки, выясни, задуман ли обрез.
+Use registered masks with matching crops. In `compare.py`, regions use a top-left origin and exclude the final X and Y coordinates. When an object touches the frame, check whether the crop is intentional.
 
-| Наблюдение | Что проверить первым |
+| Observation | First thing to check |
 |---|---|
-| Избыток слева и недобор справа на всех высотах | Центр камеры или сдвиг модели |
-| Центр совпадает, расхождения растут к краям | Фокусное расстояние, масштаб, искажение объектива |
-| Профиль ширины верен, но контуры расходятся | Линию центров сечений и наклон оси |
-| Хорошая площадь пересечения, большая ошибка в одной точке | Кончик, выступ, утраченный зубец или ошибка маски |
-| Контур совпал, деталь выглядит плоской | Глубину на виде в три четверти, выпуклость и смену плоскостей |
-| После текстурирования появились двойные края | Запечённую в цвет тень, ошибку UV, проекцию на соседнюю поверхность |
+| Excess on the left and a deficit on the right at every height | Camera centering or model translation |
+| Center aligns and error grows toward the edges | Focal length, scale, lens distortion |
+| Width profile matches but outlines diverge | Section centers and axis tilt |
+| Strong overlap with one large local error | A tip, protrusion, missing tooth, or mask error |
+| Outline matches but a feature looks flat | Depth in three-quarter view, convexity, changes of plane |
+| Doubled edges after texturing | A shadow baked into color, misplaced UVs, or projection onto a neighboring surface |
 
-IoU равен отношению пересечения масок к их объединению. Большой корпус может скрыть исчезновение небольшого, но решающего крючка. Проверь `contour.p95_px`, худшие области и отдельные ориентиры. Если две версии отличаются меньше погрешности ручной обводки, опирайся на вид с другой стороны и реальные требования к масштабу.
+IoU is the area of intersection divided by the area of union. A large body can hide the loss of a tiny but critical hook. Check `contour.p95_px`, the worst regions, and individual landmarks. When differences fall within the uncertainty of manual tracing, use another view and the actual viewing scale to choose a version.
 
-## Цвет с фотографии
+## Color from photographs
 
-Проецируй при совпавшей камере. Сначала вычисли видимость поверхности из неё. Отклоняй точки за передней стенкой и участки под скользящим углом. Удали влияние фона, жёстких теней и зеркального блика на оценку собственного цвета. При нескольких ракурсах выбирай наиболее фронтальный резкий участок, своди экспозиции по общим деталям, затем запекай в UV. Скрытые участки продолжай по строению материала. Видовые проекции, привязанные к камере наблюдателя, выдают себя при первом повороте. Если у детали два разных лица, назначь каждому осмысленную поверхность.
+Project from the matched camera. Compute visibility first, rejecting points behind the front surface and samples at grazing angles. Account for background spill, hard shadows, and specular highlights when estimating base color. With several views, favor sharp, front-facing patches. Match exposure on shared details before baking to UVs. Extend hidden areas according to the material structure. Test a camera orbit for projections that slide with the viewer. Give each side of a two-faced object an appropriate finish.

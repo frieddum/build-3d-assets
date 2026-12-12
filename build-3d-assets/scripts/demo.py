@@ -66,7 +66,7 @@ def make():
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description="Собрать рифлёный кувшин с полой горловиной и ручкой")
+    cli = argparse.ArgumentParser(description="Build a fluted pitcher with a hollow neck and handle")
     cli.add_argument("out", type=Path)
     p = cli.parse_args().out
     make().save(p)

@@ -12,7 +12,7 @@ def read_mask(path, threshold):
     # imdecode also handles paths containing non-ASCII characters on Windows.
     pixels = cv.imdecode(np.fromfile(path, dtype=np.uint8), cv.IMREAD_UNCHANGED)
     if pixels is None or pixels.dtype not in (np.uint8, np.uint16):
-        raise ValueError(f"{path} — нужен поддерживаемый 8- или 16-битный растр")
+        raise ValueError(f"{path} requires a supported 8-bit or 16-bit image")
     white = np.iinfo(pixels.dtype).max
     alpha = pixels[:, :, 3] if pixels.ndim == 3 and pixels.shape[2] == 4 else None
     if alpha is not None and alpha.min() < white:
@@ -21,14 +21,14 @@ def read_mask(path, threshold):
     else:
         mono = pixels if pixels.ndim == 2 else pixels[:, :, 0]
         if pixels.ndim == 3 and not np.all(pixels[:, :, :3] == mono[:, :, None]):
-            raise ValueError(f"{path} — нужен альфа-канал с прозрачным фоном или чёрно-белая маска")
+            raise ValueError(f"{path} requires a transparent background with alpha or a binary mask")
         if not np.all((mono == 0) | (mono == white)):
-            raise ValueError(f"{path} — маска должна содержать только чёрный и белый")
+            raise ValueError(f"{path} must contain only black and white pixels")
         mask = mono == white
         source = "binary"
     area = int(mask.sum())
     if area == 0 or area == mask.size:
-        raise ValueError(f"{path} — не удалось разделить предмет и фон, проверьте маску и порог")
+        raise ValueError(f"{path} has no separable foreground and background. Check the mask and threshold.")
     x, y, w, h = cv.boundingRect(mask.astype(np.uint8))
     return mask, {
         "source": source, "area_px": area, "bbox_xyxy": [x, y, x + w, y + h],
@@ -92,7 +92,7 @@ def compare(reference, render, threshold=128, top=5):
     a, ref = read_mask(reference, threshold)
     b, result = read_mask(render, threshold)
     if a.shape != b.shape:
-        raise ValueError(f"Холсты имеют разные размеры {a.shape[::-1]} и {b.shape[::-1]}")
+        raise ValueError(f"Canvas sizes differ, {a.shape[::-1]} and {b.shape[::-1]}")
     overlap = int((a & b).sum())
     missed = ref["area_px"] - overlap
     excess = result["area_px"] - overlap
@@ -111,28 +111,28 @@ def compare(reference, render, threshold=128, top=5):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Сравнить силуэты при одинаковых размерах холста без сдвига, обрезки и подгонки.",
+        description="Compare equal-size silhouettes without translating, cropping, or fitting them.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Оба файла должны содержать белый объект на чёрном фоне без полутонов
-либо объект с прозрачным фоном. При наличии прозрачности используется альфа.
-В stdout выводится JSON. Начало координат в левом верхнем углу, отсчёт с нуля.
-В bbox_xyxy правая и нижняя границы не включены. IoU равен отношению площади
-пересечения к площади объединения. Недобор и избыток делятся на площадь эталона.
-Профили измеряют размах между крайними пикселями предмета по занятым хотя бы
-одним силуэтом столбцам или строкам. Знак ошибки соответствует рендеру минус
-эталон. Для контуров берутся внутренние граничные пиксели, включая края отверстий.
-Медиана и p95 рассчитаны по объединению евклидовых расстояний до ближайшего
-пикселя другого контура в обоих направлениях. Для областей ошибок учитываются
-связи по сторонам и углам. Совпадение силуэта говорит только об этом ракурсе.
+        epilog="""Use either a white subject on a pure black background with no gray pixels
+or a subject on a transparent background. If transparency is present, alpha takes precedence.
+The report is JSON on stdout. Coordinates start at zero in the upper left.
+The right and bottom bounds of bbox_xyxy are exclusive. IoU is the area of
+intersection divided by the area of union. Missing and excess areas are normalized
+by the reference area. Profiles measure the span between outermost subject pixels
+in rows or columns occupied by either silhouette. Signed error is render minus
+reference. Contours use inner boundary pixels, including those around holes.
+The median and p95 pool Euclidean distances to the nearest pixel on the other
+contour in both directions. Error regions use eight-connected neighborhoods.
+A matching silhouette only establishes agreement in this view.
 
-Пример  python -X utf8 compare.py mask.png render.png --top 3""")
-    parser.add_argument("reference", type=Path, help="эталонная маска")
-    parser.add_argument("render", type=Path, help="маска модели в тех же координатах")
-    parser.add_argument("--threshold", type=int, default=128, help="порог альфа-канала от 1 до 255 включительно (128)")
-    parser.add_argument("--top", type=int, default=5, help="сколько крупнейших областей расхождения показать (5)")
+Example  python -X utf8 compare.py mask.png render.png --top 3""")
+    parser.add_argument("reference", type=Path, help="reference mask")
+    parser.add_argument("render", type=Path, help="rendered mask in the same coordinates")
+    parser.add_argument("--threshold", type=int, default=128, help="inclusive alpha threshold from 1 to 255 (default 128)")
+    parser.add_argument("--top", type=int, default=5, help="number of largest mismatch regions to show (default 5)")
     args = parser.parse_args()
     if not 1 <= args.threshold <= 255 or args.top < 1:
-        parser.error("Допустимы --threshold от 1 до 255 и --top от 1")
+        parser.error("--threshold must be between 1 and 255 and --top must be at least 1")
     try:
         print(json.dumps(compare(**vars(args)), indent=2, allow_nan=False))
     except (OSError, ValueError, cv.error) as error:

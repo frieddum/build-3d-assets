@@ -1,38 +1,38 @@
-# Органика, персонажи и подвижные детали
+# Organic forms, characters, and moving parts
 
-## Когда объём похож на надутую игрушку
+## When a form looks inflated
 
-Сделай матовый ракурс под боковым светом. Отметь, какой участок должен быть плоскостью, какой уходит внутрь и где меняется направление поверхности. На круглой заготовке сначала задай границы этих участков. Для моделирования по коду можно локально притянуть вершины к плоскости через точку p с единичной нормалью n. Для вершины v вычисли d = (v − p)·n и сдвинь её на −w·d·n, где маска w плавно спадает к краю участка. Для одностороннего среза меняй только точки с положительным d. Контролируй толщину с обратной стороны. Такая операция формирует плоскость и линию перехода, которые теряются при равномерном сглаживании.
+Use a matte side-lit view. Identify flat areas, recesses, and changes of direction. On a round blockout, mark those regions first. To flatten a patch procedurally toward a plane through p with unit normal n, compute d = (v − p)·n for vertex v. Offset the vertex by −w·d·n, where weight w falls off smoothly toward the edge. For a one-sided cut, move only vertices with positive d. Check remaining thickness from the back. This preserves a plane and its transition through a surface that uniform smoothing could erase.
 
-- На низкой плотности добейся верной массы и направления опоры. Прищурься или уменьши изображение до размера иконки. Проверь, как один объём перекрывает другой.
-- Уточняй места растяжения и сжатия, края суставов, валики, переходы и поднутрения. Лишь затем добавляй поры, мелкие складки и волокна. Если в боковом свете лицо остаётся шаром, текстура кожи ничего не решит.
-- При объединении масс ремешем выбери шаг относительно самой тонкой нужной перемычки. Сделай пробу на малом фрагменте. Проход может закрыть просветы, слить пальцы или уничтожить исходную UV-развёртку. Оставь исходные элементы отдельно. В фоновом Blender предпочитай явные операции над вершинами и модификаторами. Интерактивным кистям часто нужен контекст окна.
+- Establish mass and support direction at low mesh density. Squint or view at icon size. Check how the volumes overlap.
+- Refine stretching, compression, bony landmarks, ridges, transitions, and undercuts. Add pores, fine creases, and fibers once the major planes read under side light.
+- For a remesh, choose spacing relative to the thinnest bridge you need to preserve. Test a small patch. Remeshing can seal openings, fuse fingers, and destroy UVs. Retain the original parts. In background Blender, prefer explicit vertex operations and modifiers since interactive brushes often require a window context.
 
-## Предметы с множеством повторяющихся частей
+## Repeated overlapping parts
 
-У шишки, бутона, рыбьей чешуи или керамической крыши есть порядок укладки и характер перекрытий. Выпиши, что задаёт положение, какие части лежат сверху, где виден торец и что удерживает элемент. Базовое правило распределения даёт начальные координаты. По видимым ориентирам исправь конкретные детали.
+Pine cones, buds, fish scales, and tiled roofs each have an order of assembly. Identify how parts are placed, which ones overlap, where edges are visible, and what anchors each element. Use distribution rules for initial positions and adjust individual pieces to the landmarks.
 
-**Практика на шишке.** Вынеси отдельно кривую сердцевины, толщину основания, характерные контуры нескольких крупных чешуек, смещения их пиков и величину раскрытия. Для каждой чешуйки составь последовательность сечений от тонкой внутренней пластинки до утолщённого щитка с косой гранью. Толщина боковой стенки должна читаться в развороте. Просвет между соседями формируется их изгибом и взаимным положением. Проверь центральную часть, оба конца и оборот при отключённой текстуре.
+**Pine cone exercise.** Keep the core curve, thickness at the base, contours of several prominent scales, offsets of their peaks, and degree of opening as independent parameters. For each scale, build sections from the thin inner plate to the thick outer shield with its sloping face. Its side wall should read during a turn. Gaps follow from curvature and relative placement. Check the center, both ends, and the back with textures off.
 
-Группируй изменения по причинам. У молодых элементов общий размер и угол могут зависеть от высоты на оси. Трещины и сколы чаще локальны. Присвой элементу устойчивый идентификатор. Пусть размещение, форма, оттенок и повреждения используют независимые последовательности случайных чисел. Правка крапинок тогда не переставит целую ветку. Повтор одного модуля с разным масштабом узнаётся по одинаковым внутренним бликам и зубцам.
+Group variation by cause. The size and angle of young elements may vary with height along the axis. Chips and cracks are usually local. Assign stable IDs and use independent random streams for placement, shape, tint, and damage. Changing speckles should leave the branch in place. Repeated internal highlights and teeth can reveal a single module even at different scales.
 
-## Листва и цветы
+## Leaves and flowers
 
-- Извлекай точку крепления и касательную из окончательной кривой родителя. Ориентируй дочерний побег относительно неё, передавай ему движение родителя. Повторное сглаживание после прикрепления требует пересчёта узла.
-- Для крупного листа задай дугу центральной жилки, поперечный изгиб, скручивание и профиль края. Сохрани общую геометрию верха и изнанки. Различия в восковом слое, прожилках и цвете прояви через отдельный отклик обеих сторон.
-- Строй венчик вокруг оси, продолжающей цветоножку. Проверь снизу крепление чашечки, сверху посадку центра и в профиль взаимное перекрытие лепестков. Если лепесток истончается к краю, на крупном плане оцени просвет и загиб края.
-- Для дальних растений применяй инстансы и простые поверхности группами. При переходе между уровнями детализации совпадают опора, фаза ветра и крупный силуэт. В тени учитывай вырезы альфа-канала и движение вершин.
+- Derive the attachment point and tangent from the parent's final curve. Orient the child shoot relative to it and inherit parent motion. Recompute the node if the parent is smoothed again.
+- For a large leaf, describe midrib curvature, transverse bend, twist, and the edge profile. Share the geometry across both faces. Give the upper and lower surfaces their own waxiness, veins, and color.
+- Build the corolla around an axis continuing the flower stalk. Inspect calyx attachment from below, the central disc from above, and petal overlap in profile. In close-up, check translucency and curling at thin edges.
+- Group instances and simple surfaces for distant plants. Keep the attachment, wind phase, and dominant silhouette consistent across detail levels. Carry alpha cutouts and vertex motion through to the shadow pass.
 
-## Лицо, тело и одежда
+## Face, body, and clothing
 
-Сначала задай линию действия, опорную ногу, наклон таза, грудной клетки и головы. Проверь соотношение передней и задней массы, опору на подошву и место сгиба. Для четвероногого разметь плечевой пояс, таз и реальные суставы, посмотри на профиль конечности под нагрузкой.
+Set the line of action, supporting foot, and inclinations of the pelvis, rib cage, and head. Check the balance of front and back masses, contact along the sole, and joint placement. For a quadruped, mark the shoulder girdle, pelvis, and anatomical joints. Inspect a load-bearing limb in profile.
 
-У головы сверь глубину черепа, основание уха, вынос челюсти и носа, дугу лба, скуловую плоскость и подбородок. В профиль часто видно, что всю детализацию лица нанесли на переднюю часть слишком мелкого черепа. Веки должны огибать глазное яблоко и иметь толщину по линии ресниц. Наметь смыкание губ, объём губ и переход к подбородку. Волосы разбей по направлениям роста на крупные пряди, после проверь зазоры у скальпа и только затем отделяй тонкие выбившиеся волосы.
+Check skull depth, ear attachment, jaw and nose projection, brow arc, cheek plane, and chin. A profile can reveal a shallow skull with too much facial detail on its front. Wrap the lids around the eyeball and add thickness at the lash line. Define the lip closure, volume, and transition to the chin. Group hair by growth direction, check gaps at the scalp, and then separate flyaways.
 
-У одежды определи точки подвеса, натяжение между ними и свободную массу ниже. Складки расходятся от причин, а на внутренней стороне сгиба собираются в сжатые участки. Проверь толщину воротника, манжет, подола и вид изнутри. При стилизации удерживай ритм простых и детализированных зон.
+For clothing, locate suspension points, tension between them, and the loose mass below. Folds radiate from their causes and bunch up on the inside of bends. Inspect the thickness and inside of collars, cuffs, and hems. Balance quiet and detailed areas in stylized work.
 
-## Деформация
+## Deformation
 
-Проведи кольца сетки вокруг рта и глаз, поперёк суставов оставь запас с обеих сторон сгиба. Перенеси сложные полюса из зоны активного залома. Расположи оси вращения внутри конструкции, затем настрой веса. Для мимики и морфинга сохраняй порядок вершин. Сравни нейтральное положение, середину, крайнее положение и сочетания движений. При закрывании глаза проверь край века, при хвате — касание большого пальца и предмета, при повороте предплечья — потерю объёма. Для жёстких деталей предпочтительна трансформация относительно шарнира. Линейное смешивание крайних поз даёт хорду вместо дуги.
+Route loops around the eyes and mouth. Leave enough loops on both sides of each joint. Move complex poles out of active creases. Place pivots within the structure, then tune weights. Preserve vertex order for facial expressions and morphs. Compare neutral, intermediate, extreme, and combined poses. Check eyelid closure, thumb contact in a grip, and volume loss during forearm rotation. Rotate rigid parts about their hinges. Linear interpolation of endpoint positions follows a chord instead of an arc.
 
-Проверь те же позы в экспортированном файле. Перемести корневой узел, чтобы обнаружить оставшиеся на месте глаза, аксессуары, ресницы или крепления. Если заказана только статическая модель, не приписывай ей готовность к анимации.
+Repeat the poses after export. Move the root to reveal eyes, lashes, accessories, or attachments left behind. Describe a static model as static unless animation readiness has been tested.

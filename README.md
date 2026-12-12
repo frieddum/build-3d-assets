@@ -1,21 +1,21 @@
-# Мастерская 3D
+# 3D Workshop
 
-[Скачать скилл для Codex](https://github.com/frieddum/build-3d-assets/releases/latest/download/build-3d-assets.zip) · [Покрутить шишку](https://frieddum.github.io/herbarium-studio/compare/) · [Ещё примеры](https://frieddum.github.io/herbarium-studio/examples/)
+[Download the Codex skill](https://github.com/frieddum/build-3d-assets/releases/latest/download/build-3d-assets.zip) · [Compare the pine cones](https://frieddum.github.io/herbarium-studio/compare/) · [Explore the sample models](https://frieddum.github.io/herbarium-studio/examples/)
 
-Этот скилл помогает Codex строить 3D-модели по фотографиям, эскизам и описаниям. Внутри есть примеры с шишкой, кувшином и лампой, инструменты для сборки GLB и проверки геометрии, а также сценарий для рендера в Blender.
+Build editable 3D models from reference photos, sketches, or a written description. This skill gives Codex a modeling workflow, Python tools for constructing and checking GLB files, and a Blender script for rendering multiple views. The examples include a pine cone, a pitcher, and a desk lamp.
 
-## Как попробовать
+## Try it in Codex
 
-1. Скачайте ZIP по ссылке выше и распакуйте. Внутри будет папка `build-3d-assets` с файлом `SKILL.md`.
-2. Перенесите папку целиком в `.agents/skills/` своего проекта, чтобы получился путь `.agents/skills/build-3d-assets/SKILL.md`. Откройте проект в Codex. Если навык ещё не появился, перезапустите Codex.
-3. Попробуйте попросить его о такой задаче.
+1. Download and unpack the ZIP. Locate the `build-3d-assets` folder containing `SKILL.md`.
+2. Copy the entire folder into your project's `.agents/skills/` directory. The entry point should be `.agents/skills/build-3d-assets/SKILL.md`. Open the project in Codex. If the skill hasn't appeared yet, restart Codex.
+3. Try this prompt.
 
-> Используй $build-3d-assets. Собери шишку по фотографии и разметке из комплекта, сохрани GLB в моём проекте и проверь сетку. Покажи, что получилось спереди и с обратной стороны.
+> Use $build-3d-assets to reconstruct the pine cone from the included photo and annotations. Save the GLB in my project, check its mesh, and show me the front and back.
 
-Для примера с шишкой понадобятся Python 3.10+, NumPy и OpenCV. Для рендеров с помощью `review_blender.py` потребуется Blender. [Команды и зависимости](build-3d-assets/references/tools.md) · [Разбор шишки](build-3d-assets/references/pine.md)
+The pine cone example uses Python 3.10+, NumPy, and OpenCV. You'll also need Blender to render views with `review_blender.py`. See the [tool guide](build-3d-assets/references/tools.md) and [pine cone walkthrough](build-3d-assets/references/pine.md).
 
-## Как устроен пример
+## Which model does the example build?
 
-На [странице сравнения](https://frieddum.github.io/herbarium-studio/compare/) нажмите «По скиллу». Это статичная модель, которую можно собрать из архива. В ней 200 960 треугольников. Для видимой стороны вручную размечены 46 участков. Обратная сторона восстановлена приблизительно. Точные размеры и вид растения по снимку не установлены.
+On the [comparison page](https://frieddum.github.io/herbarium-studio/compare/), choose the first button in the model selector (built with the skill). The script builds this static model with 200,960 triangles. We traced 46 visible patches by hand and estimated the back from the visible structure. The photo doesn't establish the species or physical dimensions.
 
-Готовая разметка рассчитана на [вложенную фотографию Pine cone2](https://commons.wikimedia.org/wiki/File:Pine_cone2.jpg) (CC0). Для своего снимка нужно заново разметить контур и детали. Кнопка «Первая версия» на сайте показывает отдельную модель с подвижными чешуйками. Она и модель Tripo в архив не входят.
+The annotations fit the included [Pine cone2 photograph](https://commons.wikimedia.org/wiki/File:Pine_cone2.jpg) (CC0). Trace the outline and features again for another photo. The second button selects an earlier version with moving scales. The three numerical buttons select levels of detail for the Tripo model. Both are separate from this download.

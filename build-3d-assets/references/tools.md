@@ -1,16 +1,16 @@
-# Локальные инструменты
+# Local tools
 
-В примерах текущая папка — корень навыка. Заменяй `out` на абсолютную папку проверки в проекте, особенно при установке навыка в домашний каталог. Создай её перед первым запуском. Для каждого нового варианта используй новое имя. Путь к исполняемому файлу с пробелами в PowerShell вызывается так — `& "C:\путь с пробелами\blender.exe" --version`.
+Run these examples from the unpacked skill folder. Substitute an absolute output directory in your project for `out`, especially when the skill is installed under your home directory. Create that directory before the first run. Give each revision a new output name. In PowerShell, invoke an executable whose path contains spaces with `& "C:\path with spaces\blender.exe" --version`.
 
-## Что потребуется
+## Requirements
 
-- Для построения и проверки GLB достаточно Python 3.10+ и NumPy. Если их нет в проекте, в отдельном виртуальном окружении можно выполнить `python -m pip install numpy`.
-- Для сопоставления силуэтов дополнительно нужен OpenCV. В чистом окружении подойдёт `python -m pip install opencv-python-headless`. Существующий модуль `cv2` подходит, вторую сборку поверх него ставить не нужно.
-- Для студийных кадров используется Blender с Cycles и импортом glTF. Проверено на Blender 5.3. Фоновый процесс использует Python из Blender. Открывать проект, запускать сервер или настраивать видеокарту для этого шага не требуется.
+- Python 3.10+ and NumPy cover the basic modeling examples and GLB audit. Use `python -m pip install numpy` in a dedicated virtual environment if needed.
+- The pine cone reconstruction and silhouette comparison also use OpenCV. In a clean environment, run `python -m pip install opencv-python-headless`. If `cv2` is already available, keep the installed distribution.
+- Studio renders use Blender with Cycles and the glTF importer. The examples were tested on Blender 5.3. The background process uses Blender's bundled Python and CPU rendering. You can run it without an open project, server, or GPU setup.
 
-## Быстрый тест
+## Quick test
 
-Запусти из распакованного каталога. Для macOS или Linux подставь `python3`, если так называется интерпретатор. Пути ниже даны для уже созданной папки `out`.
+Use `python3` on macOS or Linux if that is the interpreter name. These examples assume an existing output directory.
 
 ```sh
 python -B -X utf8 scripts/demo.py out/pitcher.glb
@@ -19,11 +19,11 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 -
 python -B -X utf8 scripts/compare.py out/check/front-clay.png out/check/front-material.png
 ```
 
-Первая команда строит глазурованный кувшин. Вторая проверяет два замкнутых меша по отдельности. Третья создаёт восемь PNG и `camera.json`. У ручки ожидаются две области пересечения с корпусом. Стенки сосуда сформированы возвратом профиля внутрь. Ручка и тулово остаются разными оболочками, модель предназначена для визуализации. Сравнение двух вариантов света на одной геометрии проверяет согласованность кадров, сходство с реальным предметом оно не измеряет.
+The first command builds a glazed pitcher. The second audits two closed meshes separately. The third generates eight PNGs and `camera.json`. Expect two intersection regions where the handle meets the body. The wall returns inside the vessel to create a hollow interior. Handle and body remain separate shells for visualization. Comparing two shaded versions of the same geometry tests frame alignment. It cannot establish a match to a real pitcher.
 
-## Если работаешь в PowerShell
+## PowerShell example
 
-Открой терминал в распакованной папке навыка. Подставь путь к своей версии Blender в первую строку. Следующие команды создадут отдельную тестовую папку и выведут её адрес. Потребуется Python с NumPy.
+Open a terminal in the unpacked skill folder. Adjust the Blender path on the first line. These commands create a separate test directory and print its location. Python with NumPy is required.
 
 ```powershell
 $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
@@ -35,11 +35,11 @@ python -B -X utf8 scripts/mesh_audit.py "$out/lamp.glb" --closed
 & $blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/review_blender.py -- "$out/lamp.glb" "$out/joint" --views custom --eye 1 -2 -1 --center 0.026 0 0.138 --width 0.075 --size 384
 ```
 
-Последняя команда показывает снизу место крепления плафона. Параметр `--eye` задаёт направление от центра к камере в осях Blender. При увеличении фрагмента ожидается выход остальной модели за границы кадра. Если Blender не найден через PATH, полный путь работает независимо от него.
+The final command shows the lampshade attachment from below. The `--eye` vector points from the center toward the camera in Blender coordinates. A detail view intentionally crops the rest of the model. The absolute path works even if Blender is missing from PATH.
 
-## Построение собственной модели
+## Build your own model
 
-Сохрани в проекте отдельный скрипт. Передай ему первым аргументом путь к папке `scripts`, вторым — выходной GLB. Код ниже создаёт простую изогнутую деталь с меняющимся сечением. В исходнике задай смысл каждой станции, например посадка у корпуса, утончение, поворот, упор и завершение.
+Save a separate script in your project. Pass the path to the skill's `scripts` directory as the first argument and an output GLB as the second. This example creates a curved part with a changing cross section. Identify what each station represents in your own model, such as a mounting point, neck, bend, stop, or end.
 
 ```python
 import sys
@@ -55,21 +55,21 @@ model.add("Bow", skin(rings), "#923b2c", rough=.32)
 model.save(sys.argv[2])
 ```
 
-- Все координаты библиотеки заданы в метрах. Вверх +Y, фасад обращён к +Z, вправо +X. После импорта в Blender точка (x, y, z) становится (x, −z, y).
-- `lathe([(радиус, высота), ...], sides=96)` возвращает упорядоченные кольца вокруг Y. Профиль идёт снизу вверх по наружной стороне. Положительные радиусы исключают схлопывание кольца в полюс. Для полого стакана обогни край и спустись по внутренней стенке к дну. Для отверстия насквозь замкни профиль через `skin(..., loop=True)` без дублирования начальной станции.
-- `sweep(path, r, depth, sides=48, power=2, twist=0, guide=None)` переносит сечение по ломаной с минимальным поворотом. В качестве guide выбери поперечное направление у начала оси. Радиусы, поворот в радианах и степень суперэллипса можно менять по станциям. Степень 2 даёт эллипс, больше 2 — уплощение стенок. Задай кривую заранее. Скрипт соединит заданные точки без автоматического сглаживания. На крутом повороте проверь внутреннюю сторону и самопересечение. Для замкнутой кривой согласуй последнюю ориентацию с начальной.
-- Кольца имеют форму массива `[сечение, точка, xyz]`. Меняй их перед соединением, например деформируй обе стенки у носика одной функцией. `skin(rings, caps=True)` строит треугольники и закрывает торцы веерами. Это годится для плоских выпуклых концов. Для вогнутого среза выбери отдельную триангуляцию. У `loop=True` торцевых крышек нет.
-- `Model.add(name, (vertices, faces), color, rough, metal)` принимает также произвольную индексированную треугольную сетку. Неиспользуемые вершины удаляй заранее. Цвет задан шестнадцатеричным sRGB, параметры `rough` и `metal` лежат в диапазоне 0…1. Допустимы `tint` как линейный RGB на вершинах, `uv` как пары координат glTF, `albedo` как путь к PNG/JPEG с базовым цветом. Карта, цвет и tint перемножаются. Карта непрозрачная. Нормали сглаживаются по углам при общей индексации. Для резких стыков раздели вершины, для плавного стыка на UV-шве согласуй нормали в редакторе.
-- `Model.save(path)` создаёт новый статичный GLB. Для иерархии, сложной развёртки, анимации, нескольких карт материала и деформирующего скелета используй средства редактора. Библиотека не заменяет булевы операции и ретопологию.
+- Coordinates are in meters. +Y is up, +Z faces the viewer, and +X points right. After Blender import, (x, y, z) maps to (x, −z, y).
+- `lathe([(radius, height), ...], sides=96)` returns ordered rings around Y. Follow the outer profile from bottom to top. Positive radii prevent a ring collapsing to a pole. For a hollow cup, turn over the lip and follow the inside wall down to the base. For a through-hole, close the profile with `skin(..., loop=True)` without duplicating the first station.
+- `sweep(path, r, depth, sides=48, power=2, twist=0, guide=None)` transports a cross section along a polyline with minimal rotation. Choose a transverse guide at the start. Radii, twist in radians, and superellipse exponent may vary per station. An exponent of 2 gives an ellipse. Larger values flatten the walls. Define the curve first since the script connects your points directly. Inspect tight bends for inner self-intersections. Match the first and last frame orientations on a closed curve.
+- Rings are arrays shaped `[section, point, xyz]`. Modify them before joining, for instance by deforming both spout walls with the same function. `skin(rings, caps=True)` builds triangles and caps ends with fans suited to flat, convex sections. Triangulate concave ends separately. With `loop=True`, there are no end caps.
+- `Model.add(name, (vertices, faces), color, rough, metal)` also accepts arbitrary indexed triangle meshes. Remove unreferenced vertices first. Provide color as hexadecimal sRGB. Both `rough` and `metal` range from 0 to 1. Optional inputs are `tint` for linear per-vertex RGB, `uv` for glTF coordinate pairs, and `albedo` for an opaque PNG/JPEG base-color map. Texture, color, and tint multiply together. Normals use angle-weighted smoothing on shared indices. Split vertices at sharp joins. Match normals across smooth UV seams in the editor.
+- `Model.save(path)` creates a new static GLB. Use an editor for scene hierarchies, complex UVs, animation, multiple material maps, skeletal deformation, Boolean operations, and retopology.
 
-## Чтение отчётов
+## Read the reports
 
-**Сетка.** Код выхода `mesh_audit.py` равен 0 при успешной проверке, 1 при обнаруженной ошибке, 2 при неподдерживаемой структуре или проблеме чтения. Без `--closed` открытый край допустим. Поля `indexed_edges` сохраняют разрывы по индексам. В `base` соединены точные совпадения XYZ в пределах меша. Это помогает отличить UV-шов от реального разрыва, но способно объединить касающиеся поверхности. Просмотри также `faces_opposing_mean_normal` и `zero_normals`. Итоговая ориентация считается по суммарному объёму. Отдельная вывернутая часть может затеряться.
+**Mesh.** The exit codes for `mesh_audit.py` are 0 for a pass, 1 for a detected error, and 2 for unsupported structure or a read failure. Open boundaries are allowed unless `--closed` is set. The `indexed_edges` fields preserve index splits. The `base` check joins exact XYZ matches within each mesh. This helps distinguish a UV seam from an actual split but can also merge touching surfaces. Inspect `faces_opposing_mean_normal` and `zero_normals`. Orientation uses total signed volume, so one inverted part can be masked.
 
-Поддерживаются несжатые GLB 2.0 с индексированными треугольниками, плотными атрибутами и встроенными PNG/JPEG. Размеры даны в локальных координатах меша. Для каждого морфа проверена отдельная крайняя позиция с весом 1. Самопересечения, кости, промежуточные позы, декодирование текстур и работа шейдеров за пределами этой проверки.
+Supported inputs are uncompressed GLB 2.0 files with indexed triangles, dense attributes, and embedded PNG/JPEG textures. Dimensions are local to each mesh. Each morph target is checked separately at weight 1. The audit excludes self-intersections, bones, intermediate poses, texture decoding, and shader behavior.
 
-**Кадры.** Укажи через запятую нужные виды `front,right,back,left,top,bottom,hero`. Режимы `material`, `clay`, `both`. Матовая замена делает прозрачные поверхности непрозрачными, учитывай это у листвы и стекла. Для быстрой пробы используй `--size 256 --samples 2`. Для следующего варианта перенеси `--width` и `--center X Y Z` из предыдущего camera.json. При разных границах моделей автоматический масштаб иначе изменится. Проверяй поле `outside_frame`. Для перспективного фото потребуется своя камера.
+**Renders.** Specify comma-separated views from `front,right,back,left,top,bottom,hero`. Modes are `material`, `clay`, and `both`. Clay makes transparent surfaces opaque, which affects leaves and glass. For a quick pass, use `--size 256 --samples 2`. Carry `--width` and `--center X Y Z` forward from the previous `camera.json` to avoid reframing when bounds change. Check `outside_frame`. A perspective photo needs a custom camera.
 
-**Стыки.** В `--contact A B` задай имена двух отдельных мешей из `mesh_objects`. Ищи `contact_checks` в camera.json. Поле `patches_on_b` содержит границы групп треугольников B, пересечённых с A. Разрыв индексов может раздробить группу. Если пересечений нет, `sampled_distance_upper_bound` оценивает расстояние по выборке вершин сверху. Для касания, вложенности, зазоров и прочности это только подсказка. Инстансы без отдельных мешей и разные части одного меша проверь в исходной сцене.
+**Contacts.** Use two distinct mesh names from `mesh_objects` in `--contact A B`. Look for `contact_checks` in `camera.json`. The `patches_on_b` field bounds groups of triangles on B intersecting A. Index splits may fragment a group. When no intersection is found, `sampled_distance_upper_bound` estimates an upper bound from sampled vertices. Treat this as a clue when judging tangency, containment, clearance, or strength. Inspect instances without separate meshes and parts of one mesh in the original scene.
 
-**Силуэты.** В `compare.py` сначала передай маску образца, затем рендер в том же кадре. Подойдут чёрно-белые маски с белым объектом или файлы с альфа-каналом. Порог прозрачности задаёт `--threshold 128`, число областей задаёт `--top 5`. Загружать обычную фотографию без маски вместо эталона бессмысленно. Прочти [о совмещении и интерпретации](matching.md).
+**Silhouettes.** Give `compare.py` the reference mask first and the render in matching coordinates second. Use binary masks with a white subject or images with transparent backgrounds. Set the alpha threshold with `--threshold 128` and the number of regions with `--top 5`. Prepare a mask before using a photograph as a reference. See [registration and interpretation](matching.md).

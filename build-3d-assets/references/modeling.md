@@ -1,38 +1,38 @@
-# Построение формы
+# Building the form
 
-## Выбери способ для каждой части
+## Choose a construction for each part
 
-| Видимый признак | Подход | На чём чаще всего ошибаются |
+| Visible feature | Technique | Common failure |
 |---|---|---|
-| Точёный профиль, рант, полость | Меридиональное сечение с возвращением по внутренней стенке, вращение вокруг оси | Полюс из совпадающих точек, запечатанное горло, острый край |
-| Меняющаяся плоская или овальная форма | Лофт через поперечные контуры с привязкой характерных точек | Одинаковая глубина всех срезов, съехавший шов, диагональная складка |
-| Дуга, ручка, провод или лоза | Сечение вдоль касательной с переносом локальной системы и контролируемым кручением | Вращение сечения на 180° в точке перегиба, сдавленный внутренний радиус |
-| Литая деталь с окнами и точными стыками | Профиль, отверстия, локальные радиусы и проверка бликом | Глухая чёрная картинка вместо отверстия, микрорёбра после вычитания |
-| Непрерывная сложная масса | Редкая контрольная сетка с подразделением, ручная скульптура или поле расстояний с последующей очисткой | Обмыленные плоскости и потеря резких переходов |
-| Тонкий слой или ткань | Срединная поверхность, заданная кромка, осмысленная толщина и подгиб | Две видимые стороны одной бесконечно тонкой плоскости в крупном плане |
+| Turned profile, lip, cavity | Revolve a meridian that returns along the inside wall | Coincident vertices at the pole, a sealed neck, or a razor edge |
+| Changing oval or flattened shape | Loft through sections with matched landmarks | Constant depth, a drifting seam, or a diagonal crease |
+| Arch, handle, cable, or vine | Sweep a cross section along the tangent with a transported local frame and controlled twist | A 180° flip at an inflection or pinched inner radius |
+| Cast component with openings and precise joints | Shape the profile, cut openings, set local radii, and inspect reflections | Painted holes or tiny edges after subtraction |
+| Complex continuous mass | Subdivide a sparse control cage, sculpt, or use a distance field followed by cleanup | Blurred planes and lost transitions |
+| Thin layer or cloth | Shape a midsurface, define edge thickness, and model folds or hems | A visibly paper-thin double-sided plane in close-up |
 
-Для простого черновика годятся примитивы. Перед чистовой оценкой найди стыки, где зритель сразу угадывает заготовки. Если две массы должны выглядеть цельно, сформируй переход с общей касательной либо выраженным изломом по конструкции. Для сборной вещи оставь разъём, толщину и опорные поверхности.
+Primitives make useful blockouts. Before final review, identify joins where the building blocks are still obvious. Blend continuous masses with a shared tangent or create a deliberate break where the construction calls for one. For assembled objects, show the joint, thickness, and supporting faces.
 
-## Сечение, которое держит силуэт
+## Cross sections that hold the silhouette
 
-1. Размести станции в точках смены характера формы. Вдоль прямого участка достаточно двух точек. Вблизи узкой шейки или разворота кромки нужны дополнительные опоры. Интерполяция может выходить за диапазон измерений, проверь экстремумы.
-2. Совмести начало обхода и направление колец. На прямоугольном и овальном сечении сопоставь углы, оси и швы до соединения. Для неравных контуров перераспредели вершины на отрезках между ориентирами.
-3. По возможности меняй крупные параметры плавно и раздельно. Если сплющивание определяется глубиной, пусть оно меняет глубину. Амплитуда мелкого рисунка не должна сдвигать всю ось.
-4. Для выразительной кромки разнеси точки начала перехода, максимальной кривизны и выхода. При изгибе проверь, что толщина сохраняется с обеих сторон. Внутреннюю стенку оцени срезом по нормали. Уменьшение радиуса на одну константу даёт переменную фактическую толщину на крутых участках.
-5. Оцени, сколько сторон нужно круглому контуру. Для радиуса R в пикселях и n сегментов максимальное отклонение середины хорды от окружности равно R × (1 − cos(π/n)). Подбери n под допустимую ошибку в самом близком целевом кадре. Отдельно проверь блик на глянце.
+1. Place stations where the character of the form changes. Two endpoints suffice for a straight segment. A tight neck or rolled lip needs extra support. Check extrema for interpolation overshoot.
+2. Align the starting point and winding of rings. Match corners, axes, and seams of rectangular or oval sections before connecting them. For contours of unequal length, redistribute vertices between landmarks.
+3. Vary major parameters independently and smoothly where possible. If depth controls flattening, adjust depth alone. Changing surface texture amplitude should leave the centerline in place.
+4. Separate the start of an edge transition, the point of maximum curvature, and the exit. Check thickness on both sides of a bend. Slice along the normal to inspect the inner wall. Subtracting a fixed amount from the radius produces variable wall thickness on steep slopes.
+5. Estimate the number of segments for a circular profile. For radius R in pixels and n segments, the maximum deviation at a chord midpoint is R × (1 − cos(π/n)). Choose n for the permitted error in the closest intended shot. Inspect glossy highlights separately.
 
-## Корпуса и точные предметы
+## Housings and precision objects
 
-Раздели крупные скругления, определяющие профиль изделия, и тонкие фаски, которые ловят свет на вырезах. Для полигонального корпуса с плоскими стенками сначала задай проектные радиусы. Затем сформируй отверстия и уступы, обработай мелкие края и в конце проверь нормали. На экспортной копии проконтролируй результат триангуляции.
+Distinguish broad rounds that define the product silhouette from narrow bevels that catch light around cutouts. On a flat-sided housing, set the design radii, shape openings and steps, treat small edges, then check normals. Inspect triangulation on the export copy.
 
-- В Blender проверь неравномерный масштаб перед модификаторами ширины. Применяй трансформации на рабочей копии с учётом зависимых детей и рига.
-- Проводи вычитающий объём сквозь нужную стенку с запасом. Случайные касания, почти совпадающие поверхности и очень короткие рёбра дают тонкие треугольники. Если после нового выреза внезапно уменьшились все фаски, ищи место, где их ширину ограничило соседнее ребро. Исправь сечение или положение выреза до отключения защиты от наложения.
-- Плоский многоугольник допустим на неподвижной плоскости, если он стабилен после триангуляции. В зоне изгиба или подразделения направляй петли вдоль смены кривизны. Длинные узкие грани в блике выдают заломы.
-- Взвешенные нормали могут сохранить ровное отражение плоскости рядом с фаской. Волнистый силуэт останется волнистым. Проверяй отражение длинной светлой полосы и вид на просвет отдельно.
-- Для ручки, кнопки или разъёма определи точку посадки, поверхность опоры и объём движения. Открывающаяся крышка поворачивается вокруг оси шарнира, а её дальняя кромка описывает дугу. Проверь на пути ближайшую соседнюю деталь.
+- Check nonuniform scale in Blender before applying width-dependent modifiers. Apply transforms on a working copy with child objects and rigs in mind.
+- Extend a cutter beyond the target wall. Tangencies, near-coincident faces, and very short edges can create sliver triangles. If every bevel shrinks after a cut, look for a neighboring edge limiting the width. Fix the section or placement before disabling overlap protection.
+- Planar n-gons can work on static surfaces if triangulation is stable. In bending or subdivision regions, follow changes of curvature with loops. Long thin faces can kink a highlight.
+- Weighted normals can flatten reflections next to a bevel. Check the reflected shape of a long light strip and the backlit silhouette independently.
+- For a handle, button, or connector, establish the seat, support surface, and clearance needed throughout its motion. A hinged lid turns around its axis, with the far edge tracing an arc. Check the nearest neighboring part along the entire path.
 
-## Сложная сцена и окружение
+## Scenes and environments
 
-Сначала разложи объекты по назначению, масштабу и пути взгляда. Пройдись камерой на уровне глаз. Проверь, что проходы пригодны, ступень ведёт на площадку, ноги мебели доходят до пола и на месте касания нет второй копланарной поверхности. Случайное рассеивание не объясняет, почему предмет здесь оказался.
+Place objects according to purpose, scale, and the intended viewing path. Walk the camera through at eye level. Check passages, stair landings, furniture feet, and duplicate coplanar faces at contacts. Use the scene's layout to motivate placement.
 
-При повторах отдели систему размещения от формы экземпляра. Для стены задай размер модуля и общие правила стыков. Для растительности используй группы разного возраста и свободные промежутки, учитывай свет и уклон. Контролируй повтор характерной отметины и совпадение силуэтов из основной камеры. На дальнем плане упрощай внутреннее устройство раньше общего контура. Проверяй переходы уровней детализации в движении.
+Separate the distribution system from the repeated object. Set wall module dimensions and joining rules. Group plants of different ages, leave clearings, and account for light and slope. Check for conspicuous repeated markings or identical silhouettes from the main camera. At distance, simplify internal construction before losing the overall contour. Watch level-of-detail transitions in motion.

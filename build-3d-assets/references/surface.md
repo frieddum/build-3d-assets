@@ -1,37 +1,37 @@
-# Поверхность, UV и свет
+# Materials, UVs, and lighting
 
-## Сначала найди причину
+## Isolate the cause
 
-Подготовь три сопоставимых вида. У матового серого оставь только форму. В режиме собственного цвета временно убери влияние света. В финальном материале поставь крупный белый источник и перемести его через край детали. Сохрани камеру. Если линия слишком ровная уже на серой форме, исправь геометрию. Если цвет выглядит правдоподобно, а блик выдаёт пластик, работай с шероховатостью, ориентацией нормалей и окружением.
+Prepare three matching views. Use matte gray to inspect shape alone, unlit base color to judge pigment, and the final material under a large white light moving across an edge. Keep the camera fixed. If a line already looks too uniform in gray, adjust geometry. If the color is convincing but the highlight looks plastic, inspect roughness, normal orientation, and the environment.
 
-## Физические слои
+## Physical layers
 
-Начни с неповреждённой поверхности. Уточни материал под ней, производственный процесс, направление волокон и наиболее характерную зону контакта. Не каждому предмету нужен износ. Сделай тестовый участок при реальном увеличении.
+Start with the intact surface. Identify the substrate, manufacturing process, grain direction, and most distinctive contact area. Some objects need no wear. Test a patch at the intended magnification.
 
-| Поверхность | Что создаёт узнаваемость | Проверка |
+| Surface | Distinctive cues | Check |
 |---|---|---|
-| Глазурованная керамика | Толстый закруглённый венчик, гладкая оболочка, небольшой переход тона во впадинах, открытое основание из глины | Длинный блик непрерывно меняет ширину на плечике |
-| Крашеный металл | Диэлектрическое покрытие и отдельный проводящий слой в местах скола | Блик по краске отличается от открытого металла под тем же светом |
-| Сухая древесина | Волокна идут вдоль роста, торец пересекает их, трещина следует структуре | Волокна продолжаются через фаску и меняют рисунок на срезе |
-| Матовая ткань | Крупная драпировка, направление нитей, мягкий краевой отклик, подгиб | При уменьшении масштаба узор не мерцает |
-| Стекло | Внутренняя и наружная границы, кромка, отражаемое окружение, контраст за стеклом | Проверь кадр через край и через центр на светлом и тёмном фоне |
-| Кожа и листья | Разная шероховатость участков, локальная толщина, рассеяние или просвет под контровым | Уши, тонкие края или жилки читаются при смене направления света |
+| Glazed ceramic | Thick rounded lip, smooth glaze, a subtle shift in recesses, exposed clay foot | A long highlight changes width continuously across the shoulder |
+| Painted metal | Dielectric coating with a separate conductive layer visible at chips | Paint and exposed metal respond differently to the same light |
+| Dry wood | Fibers run with growth, end grain cuts across them, cracks follow the structure | Grain continues across a bevel and changes pattern on the cut |
+| Matte fabric | Large folds, thread direction, soft grazing response, hem | Weave stays stable as the camera pulls back |
+| Glass | Inner and outer boundaries, rim, reflected environment, contrast behind the glass | Compare the center and rim against light and dark backgrounds |
+| Skin and leaves | Local roughness, varying thickness, scattering or transmission in backlight | Ears, thin edges, or veins remain legible as the light moves |
 
-Шероховатость контролирует ширину отражения. Участки голого металла в модели metallic/roughness обычно близки к 1 по metallic, большинство красок, древесина, керамика и кожа близки к 0. Промежуточное значение может описывать смесь в пикселе. Подбирай материал по поверхности, которую видит камера. Бесцветный отражающий металл под пустым окружением может выглядеть чёрным.
+Roughness controls the spread of reflections. In a metallic/roughness workflow, exposed metal typically has metallic near 1. Most paint, wood, ceramic, and skin have metallic near 0. Intermediate values can represent mixed coverage within a pixel. Match the topmost visible material. A neutral reflective metal can look black in an empty environment.
 
-Разложи неровности по масштабу. Разрыв силуэта и крупное углубление строй геометрией. Мелкий рельеф, который меняет направление отражения, передай картой нормалей или высоты. Выцветание и пигмент относятся к цвету. Для жирного отпечатка бывает достаточно изменения шероховатости. Не дублируй один и тот же диапазон рельефа в displacement и normal. Три одинаковые карты шума дают коррелированные пятна, которые выглядят случайной грязью.
+Separate irregularities by scale. Use geometry for silhouette breaks and deep recesses. Use a height or normal map for fine relief that changes reflection direction. Put fading and pigment in base color. A greasy fingerprint may need only a roughness change. Avoid duplicating one frequency band in displacement and normals. Using identical noise for three channels creates correlated patches that read as random grime.
 
-## UV и запекание
+## UV layout and baking
 
-1. Ставь разрез там, где он заметен реже. На трубке сделай продольный разрез и осмотри торцы. На деталях со сглаживанием отличай разрыв UV от разрыва нормалей. Для запекания касательных нормалей на резком ребре обычно нужен разрез UV.
-2. Проверь развёртку сеткой с цифрами. Обходи всю форму, проверяй порядок, растяжение и масштаб клеток. Общая плотность ориентирована на ближайший план. Для участка шириной 10 см, занимающего 400 пикселей, начальная оценка один к одному даёт 40 пикселей на сантиметр. Учитывай фильтрацию и запланированное приближение.
-3. Оставь отступ между островами и заполни края продолжением цвета. При уменьшении изображения в четыре раза отступ в восемь пикселей становится двухпиксельным. Проверь самые мелкие используемые mip-уровни на контрастном фоне. Зеркаль только там, где совпадение рисунка осмысленно и касательный базис корректен.
-4. Перед запеканием зафиксируй низкополигональную сетку, её триангуляцию и нормали. Измерь расстояние до исходного рельефа. Подстрой оболочку захвата так, чтобы луч достигал своей поверхности и не попадал на соседнюю. Близкие детали при необходимости запекай изолированно. Проверяй швы и светлые ореолы на скользящем свете.
-5. Для базового цвета и эмиссии в обычных PNG/JPEG используй sRGB. Карты данных читаются линейно как Non-Color. В привычной упаковке ORM красный канал хранит окклюзию, зелёный — шероховатость, синий — металличность. В glTF окклюзию нужно назначить отдельно, в том числе при общей картинке. Карта нормалей glTF использует касательное пространство с направлением +Y. При источнике с другой конвенцией преобразуй зелёный канал один раз.
-6. При переносе сложного процедурного материала проверь возможности целевого формата. Запеки неподдерживаемые узлы по соответствующим каналам. Если сцену будут освещать заново, не закрепляй падающую тень или зеркальный блик в базовом цвете.
+1. Place seams out of the main view. Cut a tube lengthwise and inspect its ends. Distinguish UV splits from normal splits. For tangent-space normal baking, a hard edge usually needs a UV split.
+2. Inspect a numbered checker grid around the whole asset. Check order, stretching, and cell size. Set texel density for the closest view. A 10 cm patch spanning 400 pixels suggests a starting density of 40 pixels per centimeter at 1:1. Allow for filtering and intended zoom.
+3. Leave padding between islands and dilate colors into the margins. An eight-pixel gap becomes two pixels when downsampled fourfold. Test the smallest mip levels in use against a contrasting background. Mirror only where the pattern makes sense and the tangent basis remains correct.
+4. Lock the low-resolution mesh, triangulation, and normals before baking. Measure distance to the source relief. Adjust the cage so each ray reaches its own surface without hitting a neighbor. Bake close parts separately if needed. Inspect seams and bright halos under grazing light.
+5. For ordinary PNG/JPEG textures, use sRGB for base color and emissive maps. Read data maps as linear, non-color data. Conventional ORM packs occlusion in red, roughness in green, and metallic in blue. In glTF, bind occlusion separately even if it shares the image. glTF uses +Y tangent-space normal maps. Convert the green channel once if the source uses the opposite convention.
+6. Check the target format before transferring a procedural material. Bake unsupported nodes into their corresponding channels. Keep cast shadows and specular highlights out of base color when the asset will be relit.
 
-## Как выставить свет
+## Light the form
 
-Начни с читаемого силуэта и одного крупного источника, выставленного сбоку и сверху. Подвинь его, пока светлая полоса не объяснит поворот главной поверхности. Меняй видимый угловой размер источника, чтобы регулировать мягкость. Заполнением сохрани детали на теневой стороне, сохраняя различие светлого и тёмного. Контровой свет оправдан, если он отделяет конкретную потерянную грань. Тёмная отражающая карточка рядом с яркой может выгоднее подчеркнуть металл, чем ещё одна лампа.
+Begin with a legible silhouette and one large source above and to the side. Move it until a bright band reveals how the main surface turns. Vary the source's apparent angular size to control softness. Use fill to hold shadow detail while retaining contrast. Add a rim where a specific edge gets lost. A dark reflection card next to a bright one can define metal more clearly than another lamp.
 
-Проверь изображение без цвета, в миниатюре и крупным планом. Самое контрастное пятно должно поддерживать главный объект. Посмотри, куда падает контактная тень и нет ли зазора у основания. Не компенсируй подвешенную в воздухе модель нарисованным пятном. Для сравнения версий оставь неизменными экспозицию, тональное преобразование и кадр. Для проверки материала, напротив, проведи отдельный тест под другим углом и при другой ширине источника.
+Check grayscale, thumbnail, and close-up views. The strongest contrast should support the subject. Look for a gap between the base and its contact shadow. Fix any floating geometry before tuning the shadow. Hold exposure, tone mapping, and framing constant across versions. Run a separate material test with a different light angle and source size.
